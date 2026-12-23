@@ -1,5 +1,9 @@
 # AI-written backend code against production failures
 
+**Result:** 29 of 30 versions passed all seven tests. The one failure is a retry-timing case, described below. Passing these tests is not proof that the code is correct; see "Limits". Write-up: [Is AI-written code ready for production?](https://hunggithubuser.github.io/reliable-backend/blog/ai-written-code-in-production.html)
+
+Without Docker you can check the recorded results: `node harness/verify-freeze.js` and `node harness/report.js refs`.
+
 An AI coding tool (Claude Sonnet 5.6 through the Claude Code CLI) was asked 30 times for the same service: book a seat with limited capacity and take a payment. ASP.NET Core, PostgreSQL. It could write files but not run commands. Each version was then tested from the outside, with two instances on one database, 3 runs per test:
 
 - (a) happy path
@@ -65,4 +69,4 @@ One task, one model, one tool, one day; 6 versions per way of asking, so counts 
 
 AI tools wrote the tested code, the harness, both reference solutions and this write-up. Earlier texts called the references "hand-written"; that is corrected here. Session ids and local paths were removed from the recorded files.
 
-MIT licence.
+MIT licence. By Duong Quang Hung, [Reliable Backend](https://hunggithubuser.github.io/reliable-backend/en.html).
