@@ -30,6 +30,14 @@ Versions out of 6 that pass.
 | D bare ticket (`prompts/ticket.md`) | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
 | E ticket + rules file | 6/6 | 6/6 | 6/6 | 6/6 | 5/6 | 6/6 | 6/6 |
 
+**The test payment provider is kinder than Stripe**, which limits what (d1), (d2) and (e) show:
+
+- After it charged and answered `500`, a repeat with the same idempotency key gets `201` and the charge. Stripe (API v1) saves the `500` and [repeats it](https://docs.stripe.com/api/idempotent_requests). In (d2), 25 of 30 versions sent that repeat in every run.
+- While the first request is still running, a repeat with the same key waits and gets `201`. Stripe [answers `409`](https://docs.stripe.com/error-low-level). In (d1), 6 of 30 versions sent such a repeat; in (e), 25 repeated the key after the restart, when the first request may still have been running.
+- It ignores a changed amount or customer on a repeat. Stripe returns an error.
+
+How the versions behave when the provider answers like Stripe was not tested.
+
 Round 2 was designed after round 1's result was known. Its ticket leaves out the business promises, the client retry rules and the fact that two instances run. Test (e) was added in round 2 and run on all 30 versions.
 
 The one failure: E-2 on (d1), 0 of 3 runs. While the first slow charge is running, a retry gets `503 booking_pending` with `Retry-After: 5`. The test client ignores that header, retries every 0.5 s and stops after 6 attempts. The booking is then confirmed and charged once. That fails the frozen pass condition, so it is counted as a failure.

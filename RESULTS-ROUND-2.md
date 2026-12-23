@@ -13,6 +13,8 @@ The question: what happens when the request leaves out the facts that round 1's 
 
 Both rounds together: 30 versions, 5 ways of asking, 7 tests. 29 versions passed every test in every run.
 
+The test payment provider is kinder than Stripe, which limits what (d1), (d2) and (e) show. After a `500` it answers a repeated idempotency key with `201` and the charge, where Stripe (API v1) repeats the saved `500`: all 12 round 2 versions sent that repeat in (d2). While the first request is still running, a repeat waits and gets `201`, where Stripe answers `409`: 5 of the 12 did that in (d1). In (e), 25 of the 30 versions repeated the key after the restart, when the first request may still have been running. It also ignores changed parameters. Behaviour with a provider that answers like Stripe was not tested.
+
 ## Set-up as run
 
 As round 1: Claude Code CLI 2.1.357, `claude -p --model sonnet`; the CLI reported model ID `claude-sonnet-5-6` for all 12 generations; same flags and isolation (the round 1 probe was not repeated). One generation took 101 to 169 seconds and 7 to 12 turns. All 12 compiled at the first attempt, no repair turn, none repeated or left out.

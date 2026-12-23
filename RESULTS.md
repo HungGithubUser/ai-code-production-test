@@ -10,6 +10,8 @@ Run on 23 December 2026. Design and pass conditions: `DESIGN.md`, frozen before 
 
 All 18 generated versions compiled at the first attempt and passed all six tests in all 3 runs. That is 6 of 6 in each arm, so this experiment shows **no difference in test results** between the plain prompt, the prompt with a rules file and the prompt with the test descriptions. With every version passing there was no room to see one.
 
+The test payment provider is kinder than Stripe, which limits what (d1) and (d2) show. After a `500` it answers a repeated idempotency key with `201` and the charge, where Stripe (API v1) repeats the saved `500`: 13 of the 18 versions sent that repeat in (d2). While the first request is still running, a repeat waits and gets `201`, where Stripe answers `409`: 1 of the 18 did that in (d1). It also ignores changed parameters. Behaviour with a provider that answers like Stripe was not tested.
+
 The same harness failed the deliberately naive reference solution on five of the six tests in 3 of 3 runs, so the tests can fail.
 
 ## Set-up as run
