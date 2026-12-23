@@ -91,11 +91,12 @@ All 30 pass. After the restart the `409` ended once the first charge was done, a
 
 - The limits of rounds 1 and 2 apply: one task, one model, one day, 6 versions per way of asking.
 - The provider follows the documentation, not observed behaviour of Stripe. Status `400` for changed parameters is my choice; no version sent changed parameters.
-- 24 hours were simulated by removing the keys after at most 17 minutes. Stripe says "at least 24 hours", so the real moment can be later.
+- 24 hours were simulated by removing the keys about 17 minutes after the first request, or sooner if all three customers were settled. Stripe says "at least 24 hours", so the real moment can be later.
 - The three customers of (f) shared one start of the service.
 - Only one kind of `500`: the charge was made. A saved `500` without a charge was not tested.
 - The lookup was always up to date and never failed. A late lookup could break versions that pass here. Stripe's documentation also names webhooks for this; the request offered none.
 - A team that watches for stuck bookings would have a day to step in. The tests have no such person.
+- Stripe's documentation calls `5xx` errors [rare](https://docs.stripe.com/api/errors), and I found no figure for "charged, then `500`". It also says that Stripe tries to [reconcile failed operations](https://docs.stripe.com/error-low-level#server-errors) and sends webhook events for them, without a guarantee. The test provider does not do that. So the counts say what the code does in this case, not how often the case happens.
 - AI tools wrote the harness and this text, as in rounds 1 and 2.
 
 ## Files
