@@ -1,6 +1,6 @@
 # Results, round 2
 
-Run on 23 December 2026, after round 1's result was known (`RESULTS.md`). Design, arms, fairness table and pass rules: `DESIGN-ROUND-2.md`, frozen before the first round 2 generation (`FREEZE-ROUND-2.txt`).
+Run on 23 December 2026, after round 1's result was known (`RESULTS.md`). Design, arms, fairness table and pass rules: `DESIGN-ROUND-2.md`, frozen before the first round 2 generation (`FREEZE-ROUND-2.txt`). The freeze time is my own record: the files and their hashes were published together after the runs, so a reader cannot check it.
 
 The question: what happens when the request leaves out the facts that round 1's request stated (the business promises, how clients retry, that two instances run)? And one new test, (e): the service is killed during the charge.
 

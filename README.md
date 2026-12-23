@@ -1,6 +1,6 @@
 # AI-written backend code against production failures
 
-**Result:** 29 of 30 versions passed all seven tests. The one failure is a retry-timing case, described below. Passing these tests is not proof that the code is correct; see "Limits". Write-up: [Is AI-written code ready for production?](https://hunggithubuser.github.io/reliable-backend/blog/ai-written-code-in-production.html)
+**Result:** 29 of 30 versions passed all seven tests. The one failure is a retry-timing case, described below. Passing these tests is not proof that the code is correct; see "Limits". The test payment provider was kinder than Stripe, and the freeze times below are my own record. Write-up: [Is AI-written code ready for production?](https://hunggithubuser.github.io/reliable-backend/blog/ai-written-code-in-production.html)
 
 Without Docker you can check the recorded results: `node harness/verify-freeze.js` and `node harness/report.js refs`.
 
@@ -38,7 +38,7 @@ The same harness fails a deliberately naive version on (b) to (e) in 3 of 3 runs
 
 The rules file is `prompts/PRODUCTION-RULES.md`. It changed the code (capacity enforced by a database `CHECK`: 12 of 12 versions with it, 0 of 18 without) but not the test results.
 
-Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`. Designs, frozen before generating: `DESIGN.md`, `DESIGN-ROUND-2.md`, hashes in `FREEZE*.txt` (`node harness/verify-freeze.js`).
+Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`. Designs, frozen before generating: `DESIGN.md`, `DESIGN-ROUND-2.md`, hashes in `FREEZE*.txt` (`node harness/verify-freeze.js`). **The freeze is self-recorded:** everything was published in one commit after the runs, so the hashes show that the files match the list, not when the list was made.
 
 ## Layout
 

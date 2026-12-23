@@ -4,7 +4,7 @@ This file covers round 1: arms A, B and C, 18 versions, tests (a) to (d2). Round
 
 **Correction:** an earlier text of this file called the two reference solutions "hand-written" and said the prompt was written "by a backend developer". Both references were written with AI tools, outside the arms and with full knowledge of the tests, and no claim is made about which parts of this project a person typed; the wording below is corrected. No number changed.
 
-Run on 23 December 2026. Design and pass conditions: `DESIGN.md`, frozen before the first generation (`FREEZE.txt`).
+Run on 23 December 2026. Design and pass conditions: `DESIGN.md`, frozen before the first generation (`FREEZE.txt`). The freeze time is my own record: the files and their hashes were published together after the runs, so a reader cannot check it.
 
 ## Short version
 
