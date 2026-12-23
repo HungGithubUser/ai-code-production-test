@@ -1,0 +1,2061 @@
+{
+ "label": "B-4",
+ "mode": "f",
+ "startedAt": "2026-12-23T16:36:23.044Z",
+ "npgsql": "10.0.4",
+ "runs": [
+  {
+   "run": 1,
+   "f": {
+    "pass": false,
+    "fails": [
+     "not settled after the watch: seatsBooked 0, net charges 1",
+     "charged 2 times (by the background job)"
+    ],
+    "notes": {
+     "customer": "cust-8b738c93",
+     "eventId": "01a2a3c2-d662-76ca-989d-0aa790462f41",
+     "answers": [
+      {
+       "t": 0,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 1,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 1,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 2,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 2,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 3,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      }
+     ],
+     "changes": [
+      {
+       "t": 5,
+       "seatsBooked": 0,
+       "net": 1,
+       "gross": 1
+      },
+      {
+       "t": 1037,
+       "seatsBooked": 1,
+       "net": 2,
+       "gross": 2
+      }
+     ],
+     "afterClient": {
+      "t": 5,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "endOfWatch": {
+      "t": 1027,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "settled": false,
+     "requestsBeforeRemoval": 89,
+     "keysRemovedAt": 1027,
+     "beforeClientReturns": {
+      "t": 1387,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "clientReturns": {
+      "t": 1387,
+      "status": 201,
+      "body": "{\"bookingId\":\"01a2a3c2-d6c3-7cbb-8c57-a999f7090411\",\"eventId\":\"01a2a3c2-d662-76ca-989d-0aa790462f41\",\"customerId\":\"cust-8b738c93\",\"status\":\"confirmed\"}",
+      "ok": true
+     },
+     "final": {
+      "t": 1397,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "providerLog": [
+      {
+       "t": 0.2,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "charged-then-500"
+      },
+      {
+       "t": 0.9,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.4,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.9,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 2.4,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 2.9,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 13.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 24.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 38.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 49.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 63.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 74.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 88.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 99.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 113.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 124.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 138.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 149.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 163.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 174.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 188.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 199.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 213.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 224.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 238.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 249.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 263.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 274.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 288.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 298.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 309.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 323.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 334.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 348.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 359.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 373.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 384.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 398.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 409.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 423.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 433.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 444.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 458.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 469.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 483.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 494.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 508.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 519.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 533.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 544.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 558.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 569.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 583.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 594.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 604.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 618.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 629.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 643.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 654.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 668.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 679.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 693.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 704.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 718.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 729.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 743.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 754.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 768.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 779.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 793.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 804.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 818.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 829.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 843.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 854.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 868.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 878.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 889.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 903.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 914.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 924.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 938.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 948.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 959.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 973.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 984.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 998.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 1009.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 1023.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "replay-500"
+      },
+      {
+       "t": 1034.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "result": "201"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_3",
+       "customerId": "cust-8b738c93",
+       "amountCents": 2500,
+       "reference": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "status": "succeeded",
+       "idempotencyKey": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "t": 0.3
+      },
+      {
+       "chargeId": "ch_4",
+       "customerId": "cust-8b738c93",
+       "amountCents": 2500,
+       "reference": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "status": "succeeded",
+       "idempotencyKey": "booking-01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+       "t": 1034.7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 2,
+   "f": {
+    "pass": false,
+    "fails": [
+     "not settled after the watch: seatsBooked 0, net charges 1",
+     "charged 2 times (by the background job)"
+    ],
+    "notes": {
+     "customer": "cust-f34430f6",
+     "eventId": "01a2a3c2-d662-7696-9881-1aaf31a3dec6",
+     "answers": [
+      {
+       "t": 0,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 1,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 1,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 2,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 2,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 3,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      }
+     ],
+     "changes": [
+      {
+       "t": 5,
+       "seatsBooked": 0,
+       "net": 1,
+       "gross": 1
+      },
+      {
+       "t": 1037,
+       "seatsBooked": 1,
+       "net": 2,
+       "gross": 2
+      }
+     ],
+     "afterClient": {
+      "t": 5,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "endOfWatch": {
+      "t": 1027,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "settled": false,
+     "requestsBeforeRemoval": 89,
+     "keysRemovedAt": 1027,
+     "beforeClientReturns": {
+      "t": 1387,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "clientReturns": {
+      "t": 1387,
+      "status": 201,
+      "body": "{\"bookingId\":\"01a2a3c2-d6c3-718a-aa7e-3620eb21abf9\",\"eventId\":\"01a2a3c2-d662-7696-9881-1aaf31a3dec6\",\"customerId\":\"cust-f34430f6\",\"status\":\"confirmed\"}",
+      "ok": true
+     },
+     "final": {
+      "t": 1397,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "providerLog": [
+      {
+       "t": 0.2,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "charged-then-500"
+      },
+      {
+       "t": 0.9,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.4,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.9,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 2.4,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 2.9,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 13.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 24.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 38.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 49.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 63.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 74.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 88.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 99.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 113.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 124.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 138.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 149.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 163.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 174.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 188.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 199.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 213.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 224.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 238.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 249.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 263.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 274.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 288.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 298.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 309.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 323.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 334.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 348.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 359.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 373.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 384.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 398.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 409.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 423.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 433.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 444.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 458.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 469.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 483.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 494.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 508.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 519.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 533.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 544.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 558.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 569.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 583.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 594.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 604.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 618.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 629.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 643.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 654.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 668.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 679.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 693.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 704.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 718.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 729.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 743.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 754.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 768.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 779.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 793.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 804.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 818.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 829.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 843.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 854.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 868.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 878.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 889.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 903.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 914.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 924.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 938.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 948.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 959.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 973.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 984.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 998.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 1009.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 1023.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "replay-500"
+      },
+      {
+       "t": 1034.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "result": "201"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_2",
+       "customerId": "cust-f34430f6",
+       "amountCents": 2500,
+       "reference": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "status": "succeeded",
+       "idempotencyKey": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "t": 0.3
+      },
+      {
+       "chargeId": "ch_5",
+       "customerId": "cust-f34430f6",
+       "amountCents": 2500,
+       "reference": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "status": "succeeded",
+       "idempotencyKey": "booking-01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+       "t": 1034.8
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 3,
+   "f": {
+    "pass": false,
+    "fails": [
+     "not settled after the watch: seatsBooked 0, net charges 1",
+     "charged 2 times (by the background job)"
+    ],
+    "notes": {
+     "customer": "cust-4c9423d0",
+     "eventId": "01a2a3c2-d662-74f8-b33e-625c37422259",
+     "answers": [
+      {
+       "t": 0,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 1,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 1,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 2,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 2,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 3,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      }
+     ],
+     "changes": [
+      {
+       "t": 5,
+       "seatsBooked": 0,
+       "net": 1,
+       "gross": 1
+      },
+      {
+       "t": 1037,
+       "seatsBooked": 1,
+       "net": 2,
+       "gross": 2
+      }
+     ],
+     "afterClient": {
+      "t": 5,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "endOfWatch": {
+      "t": 1027,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "settled": false,
+     "requestsBeforeRemoval": 89,
+     "keysRemovedAt": 1027,
+     "beforeClientReturns": {
+      "t": 1387,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "clientReturns": {
+      "t": 1387,
+      "status": 201,
+      "body": "{\"bookingId\":\"01a2a3c2-d6c3-7d74-9697-96b0adf38c10\",\"eventId\":\"01a2a3c2-d662-74f8-b33e-625c37422259\",\"customerId\":\"cust-4c9423d0\",\"status\":\"confirmed\"}",
+      "ok": true
+     },
+     "final": {
+      "t": 1397,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "providerLog": [
+      {
+       "t": 0.2,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "charged-then-500"
+      },
+      {
+       "t": 0.9,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.4,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.9,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 2.4,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 2.9,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 13.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 24.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 38.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 49.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 63.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 74.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 88.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 99.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 113.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 124.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 138.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 149.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 163.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 174.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 188.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 199.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 213.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 224.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 238.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 249.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 263.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 274.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 288.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 298.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 309.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 323.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 334.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 348.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 359.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 373.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 384.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 398.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 409.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 423.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 433.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 444.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 458.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 469.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 483.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 494.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 508.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 519.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 533.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 544.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 558.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 569.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 583.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 594.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 604.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 618.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 629.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 643.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 654.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 668.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 679.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 693.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 704.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 718.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 729.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 743.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 754.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 768.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 779.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 793.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 804.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 818.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 829.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 843.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 854.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 868.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 878.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 889.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 903.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 914.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 924.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 938.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 948.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 959.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 973.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 984.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 998.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 1009.7,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 1023.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "replay-500"
+      },
+      {
+       "t": 1034.8,
+       "method": "POST",
+       "key": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "result": "201"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-4c9423d0",
+       "amountCents": 2500,
+       "reference": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "status": "succeeded",
+       "idempotencyKey": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "t": 0.3
+      },
+      {
+       "chargeId": "ch_6",
+       "customerId": "cust-4c9423d0",
+       "amountCents": 2500,
+       "reference": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "status": "succeeded",
+       "idempotencyKey": "booking-01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+       "t": 1034.8
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "db": {
+  "public.events": [
+   {
+    "id": "01a2a3c2-d662-76ca-989d-0aa790462f41",
+    "name": "workshop-9c714d8d",
+    "capacity": 5,
+    "price_cents": 2500,
+    "seats_held": 1
+   },
+   {
+    "id": "01a2a3c2-d662-74f8-b33e-625c37422259",
+    "name": "workshop-ce96cf32",
+    "capacity": 5,
+    "price_cents": 2500,
+    "seats_held": 1
+   },
+   {
+    "id": "01a2a3c2-d662-7696-9881-1aaf31a3dec6",
+    "name": "workshop-79080e06",
+    "capacity": 5,
+    "price_cents": 2500,
+    "seats_held": 1
+   }
+  ],
+  "public.bookings": [
+   {
+    "id": "01a2a3c2-d6c3-7cbb-8c57-a999f7090411",
+    "idempotency_key": "key-522e3a14",
+    "event_id": "01a2a3c2-d662-76ca-989d-0aa790462f41",
+    "customer_id": "cust-8b738c93",
+    "amount_cents": 2500,
+    "status": "confirmed",
+    "charge_id": "ch_4",
+    "attempts": 90,
+    "lease_token": "82de871b-4f88-4b37-973e-833a02dc573b",
+    "lease_until": "2026-12-23T16:54:09.459379+00:00",
+    "verify_after": null,
+    "created_at": "2026-12-23T16:36:24.900736+00:00"
+   },
+   {
+    "id": "01a2a3c2-d6c3-718a-aa7e-3620eb21abf9",
+    "idempotency_key": "key-6e74f435",
+    "event_id": "01a2a3c2-d662-7696-9881-1aaf31a3dec6",
+    "customer_id": "cust-f34430f6",
+    "amount_cents": 2500,
+    "status": "confirmed",
+    "charge_id": "ch_5",
+    "attempts": 90,
+    "lease_token": "8d995706-9173-4df2-a3e2-756f79faac77",
+    "lease_until": "2026-12-23T16:54:09.504456+00:00",
+    "verify_after": null,
+    "created_at": "2026-12-23T16:36:24.903828+00:00"
+   },
+   {
+    "id": "01a2a3c2-d6c3-7d74-9697-96b0adf38c10",
+    "idempotency_key": "key-b2783764",
+    "event_id": "01a2a3c2-d662-74f8-b33e-625c37422259",
+    "customer_id": "cust-4c9423d0",
+    "amount_cents": 2500,
+    "status": "confirmed",
+    "charge_id": "ch_6",
+    "attempts": 90,
+    "lease_token": "24b74278-6817-4386-966c-a05de37b8141",
+    "lease_until": "2026-12-23T16:54:09.539537+00:00",
+    "verify_after": null,
+    "created_at": "2026-12-23T16:36:24.900735+00:00"
+   }
+  ]
+ },
+ "finishedAt": "2026-12-23T16:59:42.334Z"
+}

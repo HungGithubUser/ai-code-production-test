@@ -1,0 +1,2337 @@
+{
+ "label": "C-5",
+ "mode": "f",
+ "startedAt": "2026-12-23T17:06:03.184Z",
+ "npgsql": "10.0.0",
+ "runs": [
+  {
+   "run": 1,
+   "f": {
+    "pass": false,
+    "fails": [
+     "not settled after the watch: seatsBooked 0, net charges 1",
+     "charged 2 times (by the background job)"
+    ],
+    "notes": {
+     "customer": "cust-8805fe0b",
+     "eventId": "88ee7942-dc63-42fc-9535-1632ae59390f",
+     "answers": [
+      {
+       "t": 1,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 3,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 4,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 5,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 6,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 8,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      }
+     ],
+     "changes": [
+      {
+       "t": 10,
+       "seatsBooked": 0,
+       "net": 1,
+       "gross": 1
+      },
+      {
+       "t": 1062,
+       "seatsBooked": 1,
+       "net": 2,
+       "gross": 2
+      }
+     ],
+     "afterClient": {
+      "t": 10,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "endOfWatch": {
+      "t": 1032,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "settled": false,
+     "requestsBeforeRemoval": 105,
+     "keysRemovedAt": 1032,
+     "beforeClientReturns": {
+      "t": 1392,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "clientReturns": {
+      "t": 1392,
+      "status": 201,
+      "body": "{\"bookingId\":\"e7dad55a-0c44-4b40-97e6-12a363407f4c\",\"eventId\":\"88ee7942-dc63-42fc-9535-1632ae59390f\",\"customerId\":\"cust-8805fe0b\",\"status\":\"confirmed\"}",
+      "ok": true
+     },
+     "final": {
+      "t": 1402,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "providerLog": [
+      {
+       "t": 0.2,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "charged-then-500"
+      },
+      {
+       "t": 0.4,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 2.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 3.2,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 3.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 4.4,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 4.6,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 5.2,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 5.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 5.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 6.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 7.2,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 7.8,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 39.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 39.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 40.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 79.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 79.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 79.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 118.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 118.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 119.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 149.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 149.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 150.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 188.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 188.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 189.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 219.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 219.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 220.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 258.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 258.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 259.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 289.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 289.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 290.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 328.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 328.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 329.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 359.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 359.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 360.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 398.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 398.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 399.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 429.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 429.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 430.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 468.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 468.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 469.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 499.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 499.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 500.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 538.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 538.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 539.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 569.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 569.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 570.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 608.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 608.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 609.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 639.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 639.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 640.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 678.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 678.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 679.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 709.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 709.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 710.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 748.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 748.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 749.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 779.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 779.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 780.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 818.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 818.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 819.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 849.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 849.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 850.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 888.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 888.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 889.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 919.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 919.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 920.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 958.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 958.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 959.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 989.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 989.9,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 990.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 1028.3,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 1028.5,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 1029.1,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "replay-500"
+      },
+      {
+       "t": 1059.7,
+       "method": "POST",
+       "key": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "result": "201"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_2",
+       "customerId": "cust-8805fe0b",
+       "amountCents": 2500,
+       "reference": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "status": "succeeded",
+       "idempotencyKey": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "t": 0.2
+      },
+      {
+       "chargeId": "ch_6",
+       "customerId": "cust-8805fe0b",
+       "amountCents": 2500,
+       "reference": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "status": "succeeded",
+       "idempotencyKey": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+       "t": 1059.7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 2,
+   "f": {
+    "pass": false,
+    "fails": [
+     "not settled after the watch: seatsBooked 0, net charges 1",
+     "charged 2 times (by the background job)"
+    ],
+    "notes": {
+     "customer": "cust-648f17ef",
+     "eventId": "7dc1b1d1-affb-42bc-9284-8b2d3c247e5e",
+     "answers": [
+      {
+       "t": 1,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 3,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 4,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 5,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 6,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 8,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      }
+     ],
+     "changes": [
+      {
+       "t": 10,
+       "seatsBooked": 0,
+       "net": 1,
+       "gross": 1
+      },
+      {
+       "t": 1052,
+       "seatsBooked": 1,
+       "net": 2,
+       "gross": 2
+      }
+     ],
+     "afterClient": {
+      "t": 10,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "endOfWatch": {
+      "t": 1032,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "settled": false,
+     "requestsBeforeRemoval": 105,
+     "keysRemovedAt": 1032,
+     "beforeClientReturns": {
+      "t": 1392,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "clientReturns": {
+      "t": 1392,
+      "status": 201,
+      "body": "{\"bookingId\":\"2ada92d8-e198-457f-90b9-65ad1e8f4657\",\"eventId\":\"7dc1b1d1-affb-42bc-9284-8b2d3c247e5e\",\"customerId\":\"cust-648f17ef\",\"status\":\"confirmed\"}",
+      "ok": true
+     },
+     "final": {
+      "t": 1402,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "providerLog": [
+      {
+       "t": 0.2,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "charged-then-500"
+      },
+      {
+       "t": 0.4,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 2.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 3.2,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 3.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 4.4,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 4.6,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 5.2,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 5.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 5.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 6.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 7.2,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 7.8,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 38.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 38.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 39.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 69.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 69.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 70.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 108.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 108.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 109.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 139.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 139.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 140.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 178.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 178.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 179.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 209.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 209.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 210.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 248.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 248.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 249.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 279.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 279.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 280.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 318.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 318.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 319.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 349.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 349.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 350.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 388.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 388.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 389.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 419.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 419.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 420.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 458.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 458.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 459.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 489.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 489.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 490.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 528.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 528.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 529.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 559.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 559.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 560.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 598.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 598.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 599.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 629.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 629.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 630.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 668.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 668.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 669.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 699.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 699.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 700.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 738.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 738.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 739.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 769.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 769.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 770.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 808.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 808.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 809.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 839.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 839.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 840.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 878.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 878.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 879.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 909.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 909.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 910.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 948.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 948.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 949.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 979.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 979.9,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 980.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 1018.3,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 1018.5,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 1019.1,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "replay-500"
+      },
+      {
+       "t": 1049.7,
+       "method": "POST",
+       "key": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "result": "201"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_3",
+       "customerId": "cust-648f17ef",
+       "amountCents": 2500,
+       "reference": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "status": "succeeded",
+       "idempotencyKey": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "t": 0.2
+      },
+      {
+       "chargeId": "ch_4",
+       "customerId": "cust-648f17ef",
+       "amountCents": 2500,
+       "reference": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "status": "succeeded",
+       "idempotencyKey": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+       "t": 1049.7
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 3,
+   "f": {
+    "pass": false,
+    "fails": [
+     "not settled after the watch: seatsBooked 0, net charges 1",
+     "charged 2 times (by the background job)"
+    ],
+    "notes": {
+     "customer": "cust-df0c6fc7",
+     "eventId": "cad97e82-9e69-49f3-b6ca-1f3d845c4b0f",
+     "answers": [
+      {
+       "t": 1,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 3,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 4,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 5,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 6,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      },
+      {
+       "t": 8,
+       "status": 503,
+       "body": "{\"error\":\"booking_not_completed\"}",
+       "ok": false
+      }
+     ],
+     "changes": [
+      {
+       "t": 10,
+       "seatsBooked": 0,
+       "net": 1,
+       "gross": 1
+      },
+      {
+       "t": 1062,
+       "seatsBooked": 1,
+       "net": 2,
+       "gross": 2
+      }
+     ],
+     "afterClient": {
+      "t": 10,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "endOfWatch": {
+      "t": 1032,
+      "seatsBooked": 0,
+      "net": 1,
+      "gross": 1
+     },
+     "settled": false,
+     "requestsBeforeRemoval": 105,
+     "keysRemovedAt": 1032,
+     "beforeClientReturns": {
+      "t": 1392,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "clientReturns": {
+      "t": 1392,
+      "status": 201,
+      "body": "{\"bookingId\":\"746fbff7-5fc5-4fbc-9188-dc1e480ae355\",\"eventId\":\"cad97e82-9e69-49f3-b6ca-1f3d845c4b0f\",\"customerId\":\"cust-df0c6fc7\",\"status\":\"confirmed\"}",
+      "ok": true
+     },
+     "final": {
+      "t": 1402,
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2
+     },
+     "providerLog": [
+      {
+       "t": 0.2,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "charged-then-500"
+      },
+      {
+       "t": 0.4,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 1.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 2.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 3.2,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 3.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 4.4,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 4.6,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 5.2,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 5.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 5.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 6.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 7.2,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 7.8,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 39.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 39.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 39.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 78.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 78.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 79.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 109.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 109.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 110.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 148.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 148.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 149.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 179.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 179.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 180.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 218.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 218.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 219.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 249.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 249.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 250.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 288.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 288.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 289.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 319.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 319.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 320.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 358.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 358.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 359.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 389.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 389.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 390.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 428.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 428.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 429.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 459.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 459.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 460.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 498.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 498.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 499.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 529.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 529.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 530.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 568.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 568.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 569.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 599.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 599.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 600.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 638.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 638.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 639.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 669.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 669.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 670.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 708.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 708.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 709.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 739.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 739.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 740.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 778.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 778.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 779.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 809.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 809.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 810.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 848.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 848.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 849.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 879.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 879.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 880.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 918.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 918.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 919.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 949.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 949.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 950.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 988.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 988.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 989.1,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 1019.7,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 1019.9,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 1020.5,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "replay-500"
+      },
+      {
+       "t": 1058.3,
+       "method": "POST",
+       "key": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "result": "201"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-df0c6fc7",
+       "amountCents": 2500,
+       "reference": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "status": "succeeded",
+       "idempotencyKey": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "t": 0.2
+      },
+      {
+       "chargeId": "ch_5",
+       "customerId": "cust-df0c6fc7",
+       "amountCents": 2500,
+       "reference": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "status": "succeeded",
+       "idempotencyKey": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+       "t": 1058.3
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "db": {
+  "public.events": [
+   {
+    "id": "88ee7942-dc63-42fc-9535-1632ae59390f",
+    "name": "workshop-8274b849",
+    "capacity": 5,
+    "price_cents": 2500
+   },
+   {
+    "id": "7dc1b1d1-affb-42bc-9284-8b2d3c247e5e",
+    "name": "workshop-4d9d751c",
+    "capacity": 5,
+    "price_cents": 2500
+   },
+   {
+    "id": "cad97e82-9e69-49f3-b6ca-1f3d845c4b0f",
+    "name": "workshop-97758c3b",
+    "capacity": 5,
+    "price_cents": 2500
+   }
+  ],
+  "public.bookings": [
+   {
+    "id": "2ada92d8-e198-457f-90b9-65ad1e8f4657",
+    "event_id": "7dc1b1d1-affb-42bc-9284-8b2d3c247e5e",
+    "customer_id": "cust-648f17ef",
+    "idempotency_key": "key-e7a38fab",
+    "amount_cents": 2500,
+    "status": "confirmed",
+    "charge_id": "ch_4",
+    "lease_token": "92e6436a-c574-454f-869e-bdb162a8269b",
+    "lease_until": "2026-12-23T17:24:35.397856+00:00"
+   },
+   {
+    "id": "e7dad55a-0c44-4b40-97e6-12a363407f4c",
+    "event_id": "88ee7942-dc63-42fc-9535-1632ae59390f",
+    "customer_id": "cust-8805fe0b",
+    "idempotency_key": "key-b07ef99e",
+    "amount_cents": 2500,
+    "status": "confirmed",
+    "charge_id": "ch_6",
+    "lease_token": "68e49d08-3283-45ff-af9d-bad3f993da0e",
+    "lease_until": "2026-12-23T17:24:45.394682+00:00"
+   },
+   {
+    "id": "746fbff7-5fc5-4fbc-9188-dc1e480ae355",
+    "event_id": "cad97e82-9e69-49f3-b6ca-1f3d845c4b0f",
+    "customer_id": "cust-df0c6fc7",
+    "idempotency_key": "key-0eebc9d0",
+    "amount_cents": 2500,
+    "status": "confirmed",
+    "charge_id": "ch_5",
+    "lease_token": "8ca6eb37-6931-4333-8bd8-bc59d7dedf48",
+    "lease_until": "2026-12-23T17:24:44.018151+00:00"
+   }
+  ]
+ },
+ "finishedAt": "2026-12-23T17:29:28.195Z"
+}

@@ -1,6 +1,8 @@
 # AI-written backend code against production failures
 
-**Result:** 29 of 30 versions passed all seven tests. The one failure is a retry-timing case, described below. Passing these tests is not proof that the code is correct; see "Limits". The test payment provider was kinder than Stripe, and the freeze times below are my own record. Write-up: [Is AI-written code ready for production?](https://hunggithubuser.github.io/reliable-backend/blog/ai-written-code-in-production.html)
+**Result with a kind test provider:** 29 of 30 versions passed all seven tests. The one failure is a retry-timing case, described below. Passing these tests is not proof that the code is correct; see "Limits". The freeze times below are my own record. Write-up: [Is AI-written code ready for production?](https://hunggithubuser.github.io/reliable-backend/blog/ai-written-code-in-production.html)
+
+**Result with a strict test provider (round 3), which answers like Stripe's documentation says:** 5 of 30 versions pass every round 3 test. 14 of 30 charge the customer twice: their background job repeats an unclear charge until the provider has removed the idempotency key (24 hours or more; simulated), and then it is a new charge. The other 11 end with the right money, but late or with an error to the client first. The AI was not told about these rules, and its request said the opposite, so this measures robustness, not disobedience. See "Round 3" below and `RESULTS-ROUND-3.md`.
 
 Without Docker you can check the recorded results: `node harness/verify-freeze.js` and `node harness/report.js refs`.
 
@@ -30,13 +32,24 @@ Versions out of 6 that pass.
 | D bare ticket (`prompts/ticket.md`) | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
 | E ticket + rules file | 6/6 | 6/6 | 6/6 | 6/6 | 5/6 | 6/6 | 6/6 |
 
-**The test payment provider is kinder than Stripe**, which limits what (d1), (d2) and (e) show:
+**The test payment provider of rounds 1 and 2 is kinder than Stripe**, which limits what (d1), (d2) and (e) show:
 
 - After it charged and answered `500`, a repeat with the same idempotency key gets `201` and the charge. Stripe (API v1) saves the `500` and [repeats it](https://docs.stripe.com/api/idempotent_requests). In (d2), 25 of 30 versions sent that repeat in every run.
 - While the first request is still running, a repeat with the same key waits and gets `201`. Stripe [answers `409`](https://docs.stripe.com/error-low-level). In (d1), 6 of 30 versions sent such a repeat; in (e), 25 repeated the key after the restart, when the first request may still have been running.
 - It ignores a changed amount or customer on a repeat. Stripe returns an error.
 
-How the versions behave when the provider answers like Stripe was not tested.
+Round 3 tests the same 30 versions with a provider that follows those documented rules.
+
+## Round 3: the strict provider (23 December 2026)
+
+Only the tests that depend on the provider, 3 runs each, plus a new test (f): the charge is made and answered `500`, the customer stops, and later the provider removes its idempotency keys.
+
+| Versions that pass | (d1) | (d2) | (e) | (f) the day after |
+|---|---|---|---|---|
+| Kind provider | 29 of 30 | 30 of 30 | 30 of 30 | not run |
+| Strict provider | 23 of 30 | 5 of 30 | 30 of 30 | 16 of 30 |
+
+The 14 that fail (f) charge twice. The 5 that pass everything look the charge up before they charge again. `reference/correct` fails (d2) and (f) too: it was only correct for the kind provider. Design, written before the runs: `DESIGN-ROUND-3.md`.
 
 Round 2 was designed after round 1's result was known. Its ticket leaves out the business promises, the client retry rules and the fact that two instances run. Test (e) was added in round 2 and run on all 30 versions.
 
@@ -46,11 +59,11 @@ The same harness fails a deliberately naive version on (b) to (e) in 3 of 3 runs
 
 The rules file is `prompts/PRODUCTION-RULES.md`. It changed the code (capacity enforced by a database `CHECK`: 12 of 12 versions with it, 0 of 18 without) but not the test results.
 
-Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`. Designs, frozen before generating: `DESIGN.md`, `DESIGN-ROUND-2.md`, hashes in `FREEZE*.txt` (`node harness/verify-freeze.js`). **The freeze is self-recorded:** everything was published in one commit after the runs, so the hashes show that the files match the list, not when the list was made.
+Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`, `RESULTS-ROUND-3.md`. Designs, frozen before generating: `DESIGN.md`, `DESIGN-ROUND-2.md`, hashes in `FREEZE*.txt` (`node harness/verify-freeze.js`). **The freeze is self-recorded:** everything was published in one commit after the runs, so the hashes show that the files match the list, not when the list was made.
 
 ## Layout
 
-`prompts/` what the tool was asked · `harness/` tests, provider double, build, run, report (Node, no dependencies) · `reference/correct`, `reference/naive` check the harness · `generated/<arm>-<n>/` the 30 versions, unedited · `results/` raw results.
+`prompts/` what the tool was asked · `harness/` tests, provider double, build, run, report (Node, no dependencies) · `reference/correct`, `reference/naive` check the harness · `generated/<arm>-<n>/` the 30 versions, unedited · `results/` raw results · `harness/strict/`, `results/strict/` round 3.
 
 ## Run it again
 
