@@ -1,0 +1,17 @@
+{
+ "arm": "C",
+ "n": 6,
+ "date": "2026-12-23T05:39:57.690Z",
+ "generation": {
+  "seconds": 119,
+  "exit": 0,
+  "isError": false,
+  "turns": 9,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 19329,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service in the current directory. I couldn't run commands, so **it has not been built or tested**. I checked the code by reading it only, so run `dotnet build` first.\n\n**How it meets the rules**\n- **Capacity:** a seat is held in the database *before* the customer is charged, with a lock on the event row. This works across both instances, so no charge happens without a seat.\n- **Charged once:** the booking ID is sent to the payment provider as its `Idempotency-Key`, so repeating a charge takes no more money. Only one request at a time, on either instance, can charge a given booking; duplicates wait for its result.\n- **Slow or failing provider:** if the outcome is unknown, the booking stays pending, keeps its seat and returns `503`. A retry with the same key finishes it. A client hanging up does not cancel a charge in progress.\n- **Abandoned bookings:** a background job retries pending bookings about every 30 seconds until the provider gives a definite answer.\n\n**Behaviour you might not expect**\n- **Clients who give up:** the background job can charge and confirm a booking for a client that received `503` and never retried. The customer gets the seat they asked for, but may not know it. The alternative, releasing the seat, risks a late charge with no booking.\n- **Early `sold_out`:** a seat whose payment is still in progress counts as taken. If that payment is then declined, someone may already have received `409`, and their key keeps returning it.\n- **I"
+ }
+}

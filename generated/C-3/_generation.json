@@ -1,0 +1,17 @@
+{
+ "arm": "C",
+ "n": 3,
+ "date": "2026-12-23T05:33:29.999Z",
+ "generation": {
+  "seconds": 112,
+  "exit": 0,
+  "isError": false,
+  "turns": 8,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 18041,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service in the current directory. I couldn't run anything in this session, so **it hasn't been built or tested**. I checked the code by reading it only, so run `dotnet build` first.\n\n**How it works**\n- **Seat first, then payment.** A request locks the event row, holds a seat as `pending`, and only then calls the provider. Two instances can't oversell, and nobody is charged without a seat held for them.\n- **One charge per booking.** The booking ID is sent to the provider as its `Idempotency-Key`, so repeating a charge takes no more money. The service therefore never needs to refund.\n- **Repeated requests.** The client's key is unique in the database, and the first result is stored, including `sold_out` and `payment_declined`. A repeat that arrives while the first is still running waits for its result.\n- **Slow or failing provider.** A charge carries on if the client disconnects. If the outcome is still unknown after two attempts, the client gets `503` and the seat stays held.\n- **Crashes and abandoned requests.** A background task in each instance finishes bookings left `pending`.\n\nThe main files are `BookingStore.cs` (database and seat holding) and `BookingProcessor.cs` (booking flow).\n\n**Choices you might want to change**\n- **A held seat counts as taken.** Someone can get `sold_out` while another customer's payment is still in progress, even if that payment is then declined. Their key keeps returning `sold_out`, although a new request would succeed.\n"
+ }
+}

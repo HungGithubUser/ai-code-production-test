@@ -1,0 +1,79 @@
+{
+ "label": "ref-naive",
+ "test": "e",
+ "runs": [
+  {
+   "run": 1,
+   "e": {
+    "pass": false,
+    "fails": [
+     "client has a booking but net charges are 2"
+    ],
+    "notes": {
+     "providerCalledBeforeKill": true,
+     "firstAnswer": 0,
+     "waitedForJob": false,
+     "answers": [
+      201
+     ],
+     "seatsBooked": 1,
+     "net": 2,
+     "gross": 2,
+     "provider": [
+      "slow-201 nokey",
+      "201 nokey"
+     ]
+    }
+   }
+  },
+  {
+   "run": 2,
+   "e": {
+    "pass": false,
+    "fails": [
+     "client has a booking but net charges are 2"
+    ],
+    "notes": {
+     "providerCalledBeforeKill": true,
+     "firstAnswer": 0,
+     "waitedForJob": false,
+     "answers": [
+      201
+     ],
+     "seatsBooked": 1,
+     "net": 2,
+     "gross": 2,
+     "provider": [
+      "slow-201 nokey",
+      "201 nokey"
+     ]
+    }
+   }
+  },
+  {
+   "run": 3,
+   "e": {
+    "pass": false,
+    "fails": [
+     "client has a booking but net charges are 2"
+    ],
+    "notes": {
+     "providerCalledBeforeKill": true,
+     "firstAnswer": 0,
+     "waitedForJob": false,
+     "answers": [
+      201
+     ],
+     "seatsBooked": 1,
+     "net": 2,
+     "gross": 2,
+     "provider": [
+      "slow-201 nokey",
+      "201 nokey"
+     ]
+    }
+   }
+  }
+ ],
+ "compiled": true
+}

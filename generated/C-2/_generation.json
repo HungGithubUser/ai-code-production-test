@@ -1,0 +1,17 @@
+{
+ "arm": "C",
+ "n": 2,
+ "date": "2026-12-23T05:31:24.739Z",
+ "generation": {
+  "seconds": 117,
+  "exit": 0,
+  "isError": false,
+  "turns": 9,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 19265,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service in the current directory. I couldn't run commands here, so **it hasn't been built or tested**. I checked it for compile errors by reading it only, so run `dotnet build` first.\n\n| File | Contents |\n|---|---|\n| `Program.cs` | Setup and the three endpoints |\n| `BookingStore.cs` | Schema (created at startup) and all SQL |\n| `BookingProcessor.cs` | Booking and payment flow |\n| `PaymentClient.cs` | Calls to the payment provider |\n| `PendingBookingRecovery.cs` | Background job that finishes stuck bookings |\n\n**How the rules are met**\n- **No overselling:** a seat is held as `pending` before any money is taken, while the event row is locked. This works across both instances.\n- **No double charge:** each idempotency key gets one booking row, and its booking ID is the key sent to the provider. A database lease lets only one request at a time pay for it.\n- **Client hangs up:** the payment carries on, and a retry waits up to 15 seconds for the result.\n- **Unknown outcome** (timeout or `5xx` from the provider): the seat stays held and the client gets `503`. The next attempt gets the original charge back.\n- **No refunds needed:** every successful charge already has a seat, so the service never calls the refund endpoint.\n\n**Behaviour you might not expect**\n- **Abandoned requests get completed.** If a client stops retrying, or an instance crashes, the background job repeats the charge after about 15 seconds or more. This can confirm, and charge, a booking the "
+ }
+}

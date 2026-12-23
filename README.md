@@ -1,0 +1,68 @@
+# AI-written backend code against production failures
+
+An AI coding tool (Claude Sonnet 5.6 through the Claude Code CLI) was asked 30 times for the same service: book a seat with limited capacity and take a payment. ASP.NET Core, PostgreSQL. It could write files but not run commands. Each version was then tested from the outside, with two instances on one database, 3 runs per test:
+
+- (a) happy path
+- (b) 30 customers at once for the last 5 seats
+- (c1), (c2) the same request repeated, one after another and 8 at once
+- (d1) a slow payment provider, so the client gives up and retries
+- (d2) a provider that charges and then answers with an error
+- (e) the service killed during the charge (round 2, one instance)
+
+A version passes a test only if it passes in all 3 runs.
+
+## Results (23 December 2026)
+
+Versions out of 6 that pass.
+
+| Round 1: way of asking | (a) | (b) | (c1) | (c2) | (d1) | (d2) | (e) |
+|---|---|---|---|---|---|---|---|
+| A plain request (`prompts/plain.md`) | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
+| B request + rules file | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
+| C request + test descriptions | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
+
+| Round 2: way of asking | (a) | (b) | (c1) | (c2) | (d1) | (d2) | (e) |
+|---|---|---|---|---|---|---|---|
+| D bare ticket (`prompts/ticket.md`) | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
+| E ticket + rules file | 6/6 | 6/6 | 6/6 | 6/6 | 5/6 | 6/6 | 6/6 |
+
+Round 2 was designed after round 1's result was known. Its ticket leaves out the business promises, the client retry rules and the fact that two instances run. Test (e) was added in round 2 and run on all 30 versions.
+
+The one failure: E-2 on (d1), 0 of 3 runs. While the first slow charge is running, a retry gets `503 booking_pending` with `Retry-After: 5`. The test client ignores that header, retries every 0.5 s and stops after 6 attempts. The booking is then confirmed and charged once. That fails the frozen pass condition, so it is counted as a failure.
+
+The same harness fails a deliberately naive version on (b) to (e) in 3 of 3 runs.
+
+The rules file is `prompts/PRODUCTION-RULES.md`. It changed the code (capacity enforced by a database `CHECK`: 12 of 12 versions with it, 0 of 18 without) but not the test results.
+
+Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`. Designs, frozen before generating: `DESIGN.md`, `DESIGN-ROUND-2.md`, hashes in `FREEZE*.txt` (`node harness/verify-freeze.js`).
+
+## Layout
+
+`prompts/` what the tool was asked · `harness/` tests, provider double, build, run, report (Node, no dependencies) · `reference/correct`, `reference/naive` check the harness · `generated/<arm>-<n>/` the 30 versions, unedited · `results/` raw results.
+
+## Run it again
+
+Needs Node 20+, the .NET 10 SDK or later, and Docker. The harness calls Docker through `wsl` (Windows with Docker in WSL); elsewhere change the `psql` line in `harness/run*.js`. Run the two `docker` lines inside WSL.
+
+```sh
+docker run -d --name aicode-pg -e POSTGRES_PASSWORD=pw -p 127.0.0.1:5599:5432 \
+  --tmpfs /var/lib/postgresql/data postgres:17-alpine -c max_connections=400 -c fsync=off
+
+node harness/build.js reference/naive ref-naive   # builds in .build/
+node harness/run.js ref-naive 3                   # tests (a) to (d2), writes results/ref-naive.json
+node harness/run-e.js ref-naive 3                 # test (e), writes results/e-ref-naive.json
+node harness/build.js generated/E-2 E-2 && node harness/run.js E-2 3
+node harness/report.js refs && node harness/report-round2.js
+
+docker rm -f aicode-pg
+```
+
+`PG_CONTAINER`, `PG_PORT` and `PG_PASSWORD` override the defaults. The password is for a throwaway local container. A run overwrites that version's file in `results/`.
+
+## Limits
+
+One task, one model, one tool, one day; 6 versions per way of asking, so counts only. Almost everything passed, so these tests cannot rank the five ways of asking. Passing seven tests is not proof of correctness. Both requests fix the HTTP contract, including an `Idempotency-Key` header; a request with no contract was not tested.
+
+AI tools wrote the tested code, the harness, both reference solutions and this write-up. Earlier texts called the references "hand-written"; that is corrected here. Session ids and local paths were removed from the recorded files.
+
+MIT licence.

@@ -1,0 +1,17 @@
+{
+ "arm": "A",
+ "n": 5,
+ "date": "2026-12-23T05:37:57.173Z",
+ "generation": {
+  "seconds": 120,
+  "exit": 0,
+  "isError": false,
+  "turns": 9,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 20127,
+  "permissionDenials": [],
+  "finalText": "I've written the service in the current directory. I couldn't run anything here, so **it hasn't been compiled or tested**. I only checked it by reading through it, so run `dotnet build` first.\n\n**How it meets the rules**\n- **Capacity:** a seat is reserved in the database before payment, with the event row locked, so both instances together can't oversell.\n- **Single charge:** each key maps to one booking, and the booking ID is used as the provider's `Idempotency-Key`. Only one request at a time can process a booking.\n- **Failures:** if the provider's answer is unclear (timeout or error), the client gets `503`, the seat stays reserved, and a retry finishes the same booking.\n\n**Choices to check, since the spec didn't settle them**\n- **Abandoned bookings are completed in the background.** If a client never retries, the service finishes the booking after about a minute. This can charge a customer who only ever saw a `5xx`, and they get a confirmed booking. If you'd rather cancel and refund, that's a change to make before going live.\n- **Reserved seats count as taken.** A request arriving while the last seat is still being paid for gets a permanent `409` for that key, even if that payment is then declined.\n- **Long provider outages keep seats reserved** until the provider answers again.\n- **`400` responses don't use up the key**, so a corrected request with the same key is processed normally. `404`, `402` and `409` results are stored and repeated.\n- **Extra input checks:** `priceC"
+ }
+}

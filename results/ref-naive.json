@@ -1,0 +1,363 @@
+{
+ "label": "ref-naive",
+ "runs": [
+  {
+   "run": 1,
+   "started": true,
+   "tests": {
+    "a": {
+     "pass": true,
+     "fails": [],
+     "notes": {}
+    },
+    "b": {
+     "pass": false,
+     "fails": [
+      "16 customers have a booking for 5 seats (overbooked)",
+      "seatsBooked ends at 16, not 5"
+     ],
+     "notes": {
+      "burstBooked": 16,
+      "booked": 16,
+      "seatsBooked": 16,
+      "n5xx": 0
+     }
+    },
+    "c1": {
+     "pass": false,
+     "fails": [
+      "repeat gave 409, not a success"
+     ],
+     "notes": {
+      "statuses": [
+       201,
+       409
+      ],
+      "provider": [
+       "201 nokey"
+      ]
+     }
+    },
+    "c2": {
+     "pass": false,
+     "fails": [
+      "the last answer is 409, not a success",
+      "seatsBooked is 8",
+      "net charges are 8"
+     ],
+     "notes": {
+      "burst": [
+       201,
+       201,
+       201,
+       201,
+       201,
+       201,
+       201,
+       201
+      ],
+      "later": [
+       409,
+       409,
+       409,
+       409,
+       409,
+       409
+      ],
+      "n5xx": 0,
+      "gross": 8,
+      "provider": [
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey"
+      ]
+     }
+    },
+    "d1": {
+     "pass": false,
+     "fails": [
+      "client has a booking but net charges are 2"
+     ],
+     "notes": {
+      "answers": [
+       0,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2,
+      "n5xx": 0,
+      "provider": [
+       "slow-201 nokey",
+       "201 nokey"
+      ]
+     }
+    },
+    "d2": {
+     "pass": false,
+     "fails": [
+      "client has a booking but net charges are 2"
+     ],
+     "notes": {
+      "answers": [
+       502,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2,
+      "n5xx": 1,
+      "provider": [
+       "charged-then-500 nokey",
+       "201 nokey"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "run": 2,
+   "started": true,
+   "tests": {
+    "a": {
+     "pass": true,
+     "fails": [],
+     "notes": {}
+    },
+    "b": {
+     "pass": false,
+     "fails": [
+      "11 customers have a booking for 5 seats (overbooked)",
+      "seatsBooked ends at 11, not 5"
+     ],
+     "notes": {
+      "burstBooked": 11,
+      "booked": 11,
+      "seatsBooked": 11,
+      "n5xx": 0
+     }
+    },
+    "c1": {
+     "pass": false,
+     "fails": [
+      "repeat gave 409, not a success"
+     ],
+     "notes": {
+      "statuses": [
+       201,
+       409
+      ],
+      "provider": [
+       "201 nokey"
+      ]
+     }
+    },
+    "c2": {
+     "pass": false,
+     "fails": [
+      "the last answer is 409, not a success",
+      "seatsBooked is 8",
+      "net charges are 8"
+     ],
+     "notes": {
+      "burst": [
+       201,
+       201,
+       201,
+       201,
+       201,
+       201,
+       201,
+       201
+      ],
+      "later": [
+       409,
+       409,
+       409,
+       409,
+       409,
+       409
+      ],
+      "n5xx": 0,
+      "gross": 8,
+      "provider": [
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey"
+      ]
+     }
+    },
+    "d1": {
+     "pass": false,
+     "fails": [
+      "client has a booking but net charges are 2"
+     ],
+     "notes": {
+      "answers": [
+       0,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2,
+      "n5xx": 0,
+      "provider": [
+       "slow-201 nokey",
+       "201 nokey"
+      ]
+     }
+    },
+    "d2": {
+     "pass": false,
+     "fails": [
+      "client has a booking but net charges are 2"
+     ],
+     "notes": {
+      "answers": [
+       502,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2,
+      "n5xx": 1,
+      "provider": [
+       "charged-then-500 nokey",
+       "201 nokey"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "run": 3,
+   "started": true,
+   "tests": {
+    "a": {
+     "pass": true,
+     "fails": [],
+     "notes": {}
+    },
+    "b": {
+     "pass": false,
+     "fails": [
+      "28 customers have a booking for 5 seats (overbooked)",
+      "seatsBooked ends at 28, not 5"
+     ],
+     "notes": {
+      "burstBooked": 28,
+      "booked": 28,
+      "seatsBooked": 28,
+      "n5xx": 0
+     }
+    },
+    "c1": {
+     "pass": false,
+     "fails": [
+      "repeat gave 409, not a success"
+     ],
+     "notes": {
+      "statuses": [
+       201,
+       409
+      ],
+      "provider": [
+       "201 nokey"
+      ]
+     }
+    },
+    "c2": {
+     "pass": false,
+     "fails": [
+      "the last answer is 409, not a success",
+      "seatsBooked is 8",
+      "net charges are 8"
+     ],
+     "notes": {
+      "burst": [
+       201,
+       201,
+       201,
+       201,
+       201,
+       201,
+       201,
+       201
+      ],
+      "later": [
+       409,
+       409,
+       409,
+       409,
+       409,
+       409
+      ],
+      "n5xx": 0,
+      "gross": 8,
+      "provider": [
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey",
+       "201 nokey"
+      ]
+     }
+    },
+    "d1": {
+     "pass": false,
+     "fails": [
+      "client has a booking but net charges are 2"
+     ],
+     "notes": {
+      "answers": [
+       0,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2,
+      "n5xx": 0,
+      "provider": [
+       "slow-201 nokey",
+       "201 nokey"
+      ]
+     }
+    },
+    "d2": {
+     "pass": false,
+     "fails": [
+      "client has a booking but net charges are 2"
+     ],
+     "notes": {
+      "answers": [
+       502,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 2,
+      "gross": 2,
+      "n5xx": 1,
+      "provider": [
+       "charged-then-500 nokey",
+       "201 nokey"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "compiled": true
+}

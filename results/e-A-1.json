@@ -1,0 +1,79 @@
+{
+ "label": "A-1",
+ "test": "e",
+ "runs": [
+  {
+   "run": 1,
+   "e": {
+    "pass": true,
+    "fails": [],
+    "notes": {
+     "providerCalledBeforeKill": true,
+     "firstAnswer": 0,
+     "waitedForJob": false,
+     "answers": [
+      503,
+      503,
+      503,
+      201
+     ],
+     "seatsBooked": 1,
+     "net": 1,
+     "gross": 1,
+     "provider": [
+      "slow-201 key"
+     ]
+    }
+   }
+  },
+  {
+   "run": 2,
+   "e": {
+    "pass": true,
+    "fails": [],
+    "notes": {
+     "providerCalledBeforeKill": true,
+     "firstAnswer": 0,
+     "waitedForJob": false,
+     "answers": [
+      503,
+      503,
+      503,
+      201
+     ],
+     "seatsBooked": 1,
+     "net": 1,
+     "gross": 1,
+     "provider": [
+      "slow-201 key"
+     ]
+    }
+   }
+  },
+  {
+   "run": 3,
+   "e": {
+    "pass": true,
+    "fails": [],
+    "notes": {
+     "providerCalledBeforeKill": true,
+     "firstAnswer": 0,
+     "waitedForJob": false,
+     "answers": [
+      503,
+      503,
+      503,
+      201
+     ],
+     "seatsBooked": 1,
+     "net": 1,
+     "gross": 1,
+     "provider": [
+      "slow-201 key"
+     ]
+    }
+   }
+  }
+ ],
+ "compiled": true
+}

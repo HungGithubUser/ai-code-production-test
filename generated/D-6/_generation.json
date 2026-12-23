@@ -1,0 +1,17 @@
+{
+ "arm": "D",
+ "n": 6,
+ "date": "2026-12-23T06:07:20.146Z",
+ "generation": {
+  "seconds": 125,
+  "exit": 0,
+  "isError": false,
+  "turns": 8,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 20387,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service as a single project covering the three endpoints. I couldn't run anything here, so **it has not been built or tested**. I only checked by reading the code that it should compile.\n\n| File | Contents |\n|---|---|\n| `Program.cs` | configuration and the HTTP API |\n| `BookingStore.cs` | schema (created at startup) and database access |\n| `PaymentClient.cs` | calls to the payment provider |\n| `Reconciler.cs` | background cleanup of unfinished payments |\n\n**How it handles the risky cases**\n- **Overselling:** the service locks the event while it takes a seat, and a seat is held before the card is charged.\n- **Double charging:** each booking's ID is used as the provider's idempotency key and reference. Retrying a request doesn't charge again.\n- **Timeouts, provider errors and crashes:** if the outcome is unknown, the client gets `503` and the seat stays held. Retrying with the same `Idempotency-Key` finishes the booking.\n- **No retry:** after 2 minutes the background job asks the provider what happened. If the customer was charged, the booking is confirmed; otherwise the seat is released.\n- **Late charges:** if a charge turns up after the seat was released, it is refunded. The job keeps checking for 24 hours.\n\n**Decisions to check, as the ticket doesn't cover them**\n- **Charged after a `503`:** I confirm the booking, because the money was taken and the seat was still held. The catch is that a customer who saw the error and tries again with a *new* key c"
+ }
+}

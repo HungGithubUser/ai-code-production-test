@@ -1,0 +1,17 @@
+{
+ "arm": "D",
+ "n": 5,
+ "date": "2026-12-23T06:04:07.060Z",
+ "generation": {
+  "seconds": 101,
+  "exit": 0,
+  "isError": false,
+  "turns": 7,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 16527,
+  "permissionDenials": [],
+  "finalText": "I've written the service, but I couldn't run anything here, so **it hasn't been built or tested**. I checked for compile errors by reading the code only. Run `dotnet build` first.\n\n**Files**\n- `BookingService.csproj`: the only package is Npgsql.\n- `Program.cs`: the three endpoints.\n- `BookingStore.cs`: the schema and all SQL.\n- `PaymentClient.cs`: charges and refunds.\n- `Reconciler.cs`: background cleanup of payments that never finished.\n\n**How a booking works**\n1. **Hold a seat.** The event row is locked while seats are counted, so concurrent requests can't oversell.\n2. **Charge.** This happens outside the database transaction. The booking ID is sent to the provider as both `Idempotency-Key` and `reference`, so retries don't charge twice.\n3. **Record the result.** The booking is confirmed or declined. If the outcome is unknown (timeout or provider error), the caller gets `502` and the seat stays held.\n\n**Decisions to check, since the ticket didn't cover them**\n- **Unfinished payments are refunded, not confirmed.** A retry with the same key within 5 minutes completes the booking. After that the seat is released and any charge is refunded, because the caller was told it failed. The check runs every 30 seconds and looks for late charges for about an hour (longer if the provider is unreachable).\n- **Held seats count as taken.** Another customer can get `sold_out` for a seat that is freed a few minutes later.\n- **Idempotency keys are scoped to event and customer.** The same key w"
+ }
+}

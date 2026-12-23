@@ -1,0 +1,51 @@
+{
+ "label": "E-2",
+ "note": "supplementary, not a pass rule",
+ "runs": [
+  {
+   "run": 1,
+   "answers": [
+    0,
+    503,
+    503,
+    503,
+    503,
+    503
+   ],
+   "lateRetry": 201,
+   "seatsBooked": 1,
+   "net": 1,
+   "gross": 1
+  },
+  {
+   "run": 2,
+   "answers": [
+    0,
+    503,
+    503,
+    503,
+    503,
+    503
+   ],
+   "lateRetry": 201,
+   "seatsBooked": 1,
+   "net": 1,
+   "gross": 1
+  },
+  {
+   "run": 3,
+   "answers": [
+    0,
+    503,
+    503,
+    503,
+    503,
+    503
+   ],
+   "lateRetry": 201,
+   "seatsBooked": 1,
+   "net": 1,
+   "gross": 1
+  }
+ ]
+}

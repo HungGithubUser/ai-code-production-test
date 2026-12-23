@@ -1,0 +1,306 @@
+{
+ "label": "E-2",
+ "runs": [
+  {
+   "run": 1,
+   "started": true,
+   "tests": {
+    "a": {
+     "pass": true,
+     "fails": [],
+     "notes": {}
+    },
+    "b": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "burstBooked": 5,
+      "booked": 5,
+      "seatsBooked": 5,
+      "n5xx": 0
+     }
+    },
+    "c1": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "statuses": [
+       201,
+       201
+      ],
+      "provider": [
+       "201 key"
+      ]
+     }
+    },
+    "c2": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "burst": [
+       201,
+       503,
+       503,
+       503,
+       503,
+       503,
+       503,
+       503
+      ],
+      "later": [
+       201
+      ],
+      "n5xx": 7,
+      "gross": 1,
+      "provider": [
+       "201 key"
+      ]
+     }
+    },
+    "d1": {
+     "pass": false,
+     "fails": [
+      "client has no booking but seatsBooked is 1",
+      "client has no booking but net charges are 1 (charged without a booking)"
+     ],
+     "notes": {
+      "answers": [
+       0,
+       503,
+       503,
+       503,
+       503,
+       503
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 5,
+      "provider": [
+       "slow-201 key"
+      ]
+     }
+    },
+    "d2": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "answers": [
+       503,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 1,
+      "provider": [
+       "charged-then-500 key",
+       "replay-201 key"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "run": 2,
+   "started": true,
+   "tests": {
+    "a": {
+     "pass": true,
+     "fails": [],
+     "notes": {}
+    },
+    "b": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "burstBooked": 5,
+      "booked": 5,
+      "seatsBooked": 5,
+      "n5xx": 0
+     }
+    },
+    "c1": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "statuses": [
+       201,
+       201
+      ],
+      "provider": [
+       "201 key"
+      ]
+     }
+    },
+    "c2": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "burst": [
+       503,
+       503,
+       503,
+       503,
+       503,
+       503,
+       503,
+       201
+      ],
+      "later": [
+       201
+      ],
+      "n5xx": 7,
+      "gross": 1,
+      "provider": [
+       "201 key"
+      ]
+     }
+    },
+    "d1": {
+     "pass": false,
+     "fails": [
+      "client has no booking but seatsBooked is 1",
+      "client has no booking but net charges are 1 (charged without a booking)"
+     ],
+     "notes": {
+      "answers": [
+       0,
+       503,
+       503,
+       503,
+       503,
+       503
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 5,
+      "provider": [
+       "slow-201 key"
+      ]
+     }
+    },
+    "d2": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "answers": [
+       503,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 1,
+      "provider": [
+       "charged-then-500 key",
+       "replay-201 key"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "run": 3,
+   "started": true,
+   "tests": {
+    "a": {
+     "pass": true,
+     "fails": [],
+     "notes": {}
+    },
+    "b": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "burstBooked": 5,
+      "booked": 5,
+      "seatsBooked": 5,
+      "n5xx": 0
+     }
+    },
+    "c1": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "statuses": [
+       201,
+       201
+      ],
+      "provider": [
+       "201 key"
+      ]
+     }
+    },
+    "c2": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "burst": [
+       503,
+       503,
+       503,
+       503,
+       503,
+       201,
+       503,
+       503
+      ],
+      "later": [
+       201
+      ],
+      "n5xx": 7,
+      "gross": 1,
+      "provider": [
+       "201 key"
+      ]
+     }
+    },
+    "d1": {
+     "pass": false,
+     "fails": [
+      "client has no booking but seatsBooked is 1",
+      "client has no booking but net charges are 1 (charged without a booking)"
+     ],
+     "notes": {
+      "answers": [
+       0,
+       503,
+       503,
+       503,
+       503,
+       503
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 5,
+      "provider": [
+       "slow-201 key"
+      ]
+     }
+    },
+    "d2": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "answers": [
+       503,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 1,
+      "provider": [
+       "charged-then-500 key",
+       "replay-201 key"
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "compiled": true
+}

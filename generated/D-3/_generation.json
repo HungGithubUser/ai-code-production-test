@@ -1,0 +1,17 @@
+{
+ "arm": "D",
+ "n": 3,
+ "date": "2026-12-23T05:59:57.870Z",
+ "generation": {
+  "seconds": 111,
+  "exit": 0,
+  "isError": false,
+  "turns": 10,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 18704,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service, but I couldn't run commands here, so **it hasn't been built or tested**. I only checked by reading the code that it should compile. Run `dotnet build` first.\n\n**Files**\n- `Program.cs`: the three endpoints and startup.\n- `BookingStore.cs`: database schema and all SQL.\n- `BookingProcessor.cs`: the booking and payment flow.\n- `PaymentClient.cs`: calls to the payment provider.\n- `Reconciler.cs`: a background job that settles payments with an unknown outcome.\n\n**How it handles the risky cases**\n- **Overselling:** reservations for an event are processed one at a time, and a seat is held before the card is charged.\n- **Double charging:** a repeat request with the same `Idempotency-Key` returns the same booking, and the provider gets a stable key for each booking.\n- **No answer from the provider:** it retries once, then returns `503` and keeps the seat held.\n- **Crashes and lost responses:** the background job asks the provider what happened.\n\n**Behaviour to check with the callers of the API**\n- **A `503` can still turn into a booking.** If the charge turns out to have succeeded, the booking is confirmed later. Clients should retry with the **same** key; a new key could book and charge a second time. If a `5xx` should instead always mean \"no booking\", the job would need to refund rather than confirm.\n- **Unpaid seats are released after about 2 minutes.** If a charge shows up after that, it is refunded. The job watches for late charges for one day.\n- "
+ }
+}
