@@ -73,8 +73,10 @@ docker rm -f aicode-pg
 
 ## Limits
 
-One task, one model, one tool, one day; 6 versions per way of asking, so counts only. Almost everything passed, so these tests cannot rank the five ways of asking. Passing seven tests is not proof of correctness. Both requests fix the HTTP contract, including an `Idempotency-Key` header; a request with no contract was not tested.
+One task, one model, one tool, one day; 6 versions per way of asking, so counts only. Almost everything passed, so these tests cannot rank the five ways of asking. Passing seven tests is not proof of correctness. Both requests fix the HTTP contract, including an `Idempotency-Key` header; a request with no contract was not tested. Listing that header and the provider's own key is a strong hint at the answer.
 
-AI tools wrote the tested code, the harness, both reference solutions and this write-up. Earlier texts called the references "hand-written"; that is corrected here. Session ids and local paths were removed from the recorded files.
+Every test client retries. A client that never comes back was not tested. In (a) to (d2) no background job had time to run, and (e) does not show whether the client's retry or the job finished the booking.
+
+AI tools wrote the tested code, the harness, both reference solutions and this write-up, so the code and the tests can miss the same problem. Earlier texts called the references "hand-written"; that is corrected here. Session ids and local paths were removed from the recorded files.
 
 MIT licence. By Duong Quang Hung, [Reliable Backend](https://hunggithubuser.github.io/reliable-backend/en.html).
