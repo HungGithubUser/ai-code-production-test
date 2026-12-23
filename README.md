@@ -54,7 +54,14 @@ Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`. Designs, frozen before ge
 
 ## Run it again
 
-Needs Node 20+, the .NET 10 SDK or later, and Docker. The harness calls Docker through `wsl` (Windows with Docker in WSL); elsewhere change the `psql` line in `harness/run*.js`. Run the two `docker` lines inside WSL.
+Needs Node 20+, the .NET 10 SDK or later, and Docker. The harness calls Docker through `wsl` (Windows with Docker in WSL); run the two `docker` lines inside WSL. On Linux (or macOS, not tested), put an executable file named `wsl` with these two lines on your `PATH`, so that no harness file has to change (a changed file makes `verify-freeze.js` report `MISMATCH`):
+
+```sh
+#!/bin/sh
+shift; exec "$@"
+```
+
+13 of the 30 versions ask for `Npgsql 10.0.*`, so a later build can use a newer version than the tested one. The version used here was not recorded.
 
 ```sh
 docker run -d --name aicode-pg -e POSTGRES_PASSWORD=pw -p 127.0.0.1:5599:5432 \
