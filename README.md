@@ -35,7 +35,7 @@ Versions out of 6 that pass.
 **The test payment provider of rounds 1 and 2 is kinder than Stripe**, which limits what (d1), (d2) and (e) show:
 
 - After it charged and answered `500`, a repeat with the same idempotency key gets `201` and the charge. Stripe (API v1) saves the `500` and [repeats it](https://docs.stripe.com/api/idempotent_requests). In (d2), 25 of 30 versions sent that repeat in every run.
-- While the first request is still running, a repeat with the same key waits and gets `201`. Stripe [answers `409`](https://docs.stripe.com/error-low-level). In (d1), 6 of 30 versions sent such a repeat; in (e), 25 repeated the key after the restart, when the first request may still have been running.
+- While the first request is still running, a repeat with the same key waits and gets `201`. Stripe [answers `409`](https://docs.stripe.com/error-low-level). In (d1), 6 of 30 versions sent such a repeat. In (e), 25 of 30 sent the key again after the restart; the provider may still have been working on the first request.
 - It ignores a changed amount or customer on a repeat. Stripe returns an error.
 
 Round 3 tests the same 30 versions with a provider that follows those documented rules.
@@ -59,7 +59,7 @@ The same harness fails a deliberately naive version on (b) to (e) in 3 of 3 runs
 
 The rules file is `prompts/PRODUCTION-RULES.md`. It changed the code (capacity enforced by a database `CHECK`: 12 of 12 versions with it, 0 of 18 without) but not the test results.
 
-Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`, `RESULTS-ROUND-3.md`. Designs, frozen before generating: `DESIGN.md`, `DESIGN-ROUND-2.md`, hashes in `FREEZE*.txt` (`node harness/verify-freeze.js`). **The freeze is self-recorded:** everything was published in one commit after the runs, so the hashes show that the files match the list, not when the list was made.
+Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`, `RESULTS-ROUND-3.md`. Designs, frozen before generating: `DESIGN.md`, `DESIGN-ROUND-2.md`, hashes in `FREEZE*.txt` (`node harness/verify-freeze.js`). Both design files carry a marked correction; the script undoes it before it checks the hash. **The freeze is self-recorded:** everything was published in one commit after the runs, so the hashes show that the files match the list, not when the list was made.
 
 ## Layout
 
@@ -67,7 +67,7 @@ Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`, `RESULTS-ROUND-3.md`. Des
 
 ## Run it again
 
-Needs Node 20+, the .NET 10 SDK or later, and Docker. The harness calls Docker through `wsl` (Windows with Docker in WSL); run the two `docker` lines inside WSL. On Linux (or macOS, not tested), put an executable file named `wsl` with these two lines on your `PATH`, so that no harness file has to change (a changed file makes `verify-freeze.js` report `MISMATCH`):
+Needs Node 20+, the .NET 10 SDK (or a later SDK plus the ASP.NET Core 10 runtime), and Docker. The harness calls Docker through `wsl` (Windows with Docker in WSL); run the two `docker` lines inside WSL. On Linux (or macOS, not tested), put an executable file named `wsl` with these two lines on your `PATH`, so that no harness file has to change (a changed file makes `verify-freeze.js` report `MISMATCH`):
 
 ```sh
 #!/bin/sh
@@ -95,7 +95,7 @@ docker rm -f aicode-pg
 
 One task, one model, one tool, one day; 6 versions per way of asking, so counts only. Almost everything passed, so these tests cannot rank the five ways of asking. Passing seven tests is not proof of correctness. Both requests fix the HTTP contract, including an `Idempotency-Key` header; a request with no contract was not tested. Listing that header and the provider's own key is a strong hint at the answer.
 
-Every test client retries. A client that never comes back was not tested. In (a) to (d2) no background job had time to run, and (e) does not show whether the client's retry or the job finished the booking.
+In rounds 1 and 2 every test client retries; a client that never comes back was not tested. In (a) to (d2) of rounds 1 and 2 no background job had to finish a booking, and (e) does not show whether the client's retry or the job did.
 
 AI tools wrote the tested code, the harness, both reference solutions and this write-up, so the code and the tests can miss the same problem. Earlier texts called the references "hand-written"; that is corrected here. Session ids and local paths were removed from the recorded files.
 
