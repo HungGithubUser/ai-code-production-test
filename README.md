@@ -4,6 +4,8 @@
 
 **Result with a strict test provider (round 3), which answers like Stripe's documentation says:** 5 of 30 versions pass every round 3 test. 14 of 30 charge the customer twice: their background job repeats an unclear charge until the provider has removed the idempotency key (24 hours or more; simulated), and then it is a new charge. The other 11 end with the right money, but late or with an error to the client first. The AI was not told about these rules, and its request said the opposite, so this measures robustness, not disobedience. See "Round 3" below and `RESULTS-ROUND-3.md`.
 
+**Result when the request states the provider's real rules (part 2, 24 new versions):** none of 12 charge twice, against 11 of 12 with the old request. 3 of those 12 still fail another test. The new request states the rules that the tests check. See `part-2/`.
+
 Without Docker you can check the recorded results: `node harness/verify-freeze.js` and `node harness/report.js refs`.
 
 An AI coding tool (Claude Sonnet 5.6 through the Claude Code CLI) was asked 30 times for the same service: book a seat with limited capacity and take a payment. ASP.NET Core, PostgreSQL. It could write files but not run commands. Each version was then tested from the outside, with two instances on one database, 3 runs per test:
@@ -51,6 +53,18 @@ Only the tests that depend on the provider, 3 runs each, plus a new test (f): th
 
 The 14 that fail (f) charge twice. The 5 that pass everything look the charge up before they charge again. `reference/correct` fails (d2) and (f) too: it was only correct for the kind provider. Design, written before the runs: `DESIGN-ROUND-3.md`.
 
+## Part 2: the same request with the real rules (24 December 2026)
+
+The plain request was given 12 times unchanged, and 12 times with its wrong line about repeats replaced by the strict provider's rules. Strict provider only.
+
+| Versions out of 12 | Old request | Real rules |
+|---|---|---|
+| Charged a customer twice | 11 | 0 |
+| Other failure, (d1) | 0 | 3 |
+| Passed (d1), (d2), (e) and (f) | 1 | 9 |
+
+Everything about it is in [`part-2/`](part-2/README.md).
+
 Round 2 was designed after round 1's result was known. Its ticket leaves out the business promises, the client retry rules and the fact that two instances run. Test (e) was added in round 2 and run on all 30 versions.
 
 The one failure: E-2 on (d1), 0 of 3 runs. While the first slow charge is running, a retry gets `503 booking_pending` with `Retry-After: 5`. The test client ignores that header, retries every 0.5 s and stops after 6 attempts. The booking is then confirmed and charged once. That fails the frozen pass condition, so it is counted as a failure. The timing decides: a repeat of this test on 25 December 2026, in Linux containers, passed 1 of 3 runs, which is still a failure by the same rule.
@@ -63,7 +77,7 @@ Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`, `RESULTS-ROUND-3.md`. Des
 
 ## Layout
 
-`prompts/` what the tool was asked · `harness/` tests, provider double, build, run, report (Node, no dependencies) · `reference/correct`, `reference/naive` check the harness · `generated/<arm>-<n>/` the 30 versions, unedited · `results/` raw results · `harness/strict/`, `results/strict/` round 3.
+`prompts/` what the tool was asked · `harness/` tests, provider double, build, run, report (Node, no dependencies) · `reference/correct`, `reference/naive` check the harness · `generated/<arm>-<n>/` the 30 versions, unedited · `results/` raw results · `harness/strict/`, `results/strict/` round 3 · `part-2/` the 24 versions of part 2, with their own prompts, harness and results.
 
 ## Run it again
 
@@ -93,7 +107,7 @@ docker rm -f aicode-pg
 
 ## Limits
 
-One task, one model, one tool, one day; 6 versions per way of asking, so counts only. Almost everything passed, so these tests cannot rank the five ways of asking. Passing seven tests is not proof of correctness. Both requests fix the HTTP contract, including an `Idempotency-Key` header; a request with no contract was not tested. Listing that header and the provider's own key is a strong hint at the answer.
+One task, one model, one tool, two days; 6 versions per way of asking (12 in part 2), so counts only. Almost everything passed in rounds 1 and 2, so those tests cannot rank the five ways of asking. Passing seven tests is not proof of correctness. Both requests fix the HTTP contract, including an `Idempotency-Key` header; a request with no contract was not tested. Listing that header and the provider's own key is a strong hint at the answer.
 
 In rounds 1 and 2 every test client retries; a client that never comes back was not tested. In (a) to (d2) of rounds 1 and 2 no background job had to finish a booking, and (e) does not show whether the client's retry or the job did.
 

@@ -1,0 +1,17 @@
+{
+ "arm": "N",
+ "n": 7,
+ "date": "2026-12-24T16:33:28.457Z",
+ "generation": {
+  "seconds": 107,
+  "exit": 0,
+  "isError": false,
+  "turns": 7,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 17712,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service in the current directory. I couldn't run commands here, so **it hasn't been built or tested**. I only checked it by reading through the code, so run `dotnet build` first.\n\n**Files**\n- `Program.cs`: configuration and the three endpoints\n- `BookingStore.cs`: database schema and queries\n- `BookingProcessor.cs`: the booking flow\n- `PaymentClient.cs`: calls to the payment provider\n- `PendingBookingWorker.cs`: finishes interrupted bookings\n\n**How the business rules hold**\n- **No overbooking:** a seat is reserved as `pending` before the customer is charged. A database lock on the event makes this safe across both instances.\n- **One charge per booking:** the booking ID is sent to the provider as its `Idempotency-Key`, so repeating a charge after a timeout or crash takes no extra money. Only one request or instance works on a booking at a time.\n- **No charge without a booking:** if the payment outcome is unknown, the seat stays held until the provider gives a definite answer.\n\n**Behaviour you might not expect**\n- **Background charging:** if a client gets a `5xx` and never retries, the service still completes the booking itself, which may charge the customer later. This fits your statement that clients always retry.\n- **Provider outages:** held seats stay held until the provider answers again.\n- **Last seats still being paid for:** other requests wait up to about 12 seconds. They get `409` once the seats are confirmed, or `503` if payment is still unres"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "arm": "N",
+ "n": 12,
+ "date": "2026-12-24T16:40:23.256Z",
+ "generation": {
+  "seconds": 120,
+  "exit": 0,
+  "isError": false,
+  "turns": 8,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 19862,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service in the current directory. I couldn't run anything here, so **it hasn't been built or tested**. I checked it for compile errors by reading through it only, so run `dotnet build` first.\n\n**How it keeps your rules**\n- **Capacity:** a seat is taken with a single conditional database update *before* any money moves, so two instances can't oversell.\n- **One charge per booking:** the booking ID is stored first and sent to the payment provider as its `Idempotency-Key`. Repeating a charge after a timeout or crash can't take money twice.\n- **Client retries:** every result (`201`, `402`, `409`, `404`) is saved under the client's key and returned again on retry. Only one worker at a time processes an unfinished booking.\n- **Unknown payment outcome:** the client gets `503` and the seat stays held. A retry, or a background job on either instance, repeats the same charge until the provider gives a definite answer.\n\n**Behaviour you might not expect**\n- **Booking completed after a `503`:** the background job finishes it even if the client never retries, so that customer is charged and gets the seat. If an abandoned request should be cancelled instead, that needs a different design with refunds.\n- **`409` while payments are in progress:** a seat held by an unfinished payment counts as taken. If that payment is then declined, a customer already refused keeps getting `409` for that key, though a new key can book the seat.\n- **Provider outage:** held seats stay he"
+ }
+}

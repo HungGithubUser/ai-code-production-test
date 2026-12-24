@@ -1,0 +1,17 @@
+{
+ "arm": "R",
+ "n": 9,
+ "date": "2026-12-24T16:36:43.905Z",
+ "generation": {
+  "seconds": 149,
+  "exit": 0,
+  "isError": false,
+  "turns": 8,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 24481,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service in the current directory. I couldn't run commands here, so **it has not been built or tested**. I only checked it by reading through the code, so run `dotnet build` first.\n\n**Files**\n- `Program.cs`: the three endpoints.\n- `Store.cs`: schema (created at startup) and all SQL.\n- `BookingProcessor.cs`: the payment logic.\n- `PaymentClient.cs`: calls to the payment provider.\n- `Reconciler.cs`: background job that finishes stuck bookings.\n\n**How the rules are enforced**\n- **No overbooking:** a seat is reserved as `pending` while the event row is locked, before any money is taken. This works across both instances.\n- **One charge per booking:** each booking has its own provider key. Only one worker can process a booking at a time. Before any retry, the service asks the provider whether a charge already exists, which also covers keys removed after 24 hours.\n- **Retries:** the first final result for an `Idempotency-Key` is saved and returned again.\n- **Crashes and timeouts:** the booking stays `pending` and is retried by the client or the background job.\n- **Saved `500` from the provider:** if the same key returns `500` twice and no charge exists, the next attempt uses a new key. Otherwise that booking could not complete for at least 24 hours.\n\n**Choices I made that you might change**\n- **Last seats held by unfinished payments:** other customers get `503`, not `409 sold_out`, because a declined payment would free the seat.\n- **Client stops retrying:** th"
+ }
+}

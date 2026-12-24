@@ -1,0 +1,17 @@
+{
+ "arm": "R",
+ "n": 10,
+ "date": "2026-12-24T16:38:23.356Z",
+ "generation": {
+  "seconds": 138,
+  "exit": 0,
+  "isError": false,
+  "turns": 12,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 22810,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service in the current directory. I couldn't run commands, so **it has not been built or run**. I only checked by reading the code that it should compile. Run `dotnet build` first.\n\n| File | Contents |\n|---|---|\n| `Program.cs` | The three endpoints and configuration |\n| `BookingProcessor.cs` | Booking and payment flow |\n| `Store.cs` | Schema (created at startup) and SQL |\n| `PaymentClient.cs` | Payment provider calls |\n| `Reconciler.cs` | Background job that finishes stuck bookings |\n\n**How the rules are kept**\n- **No overbooking:** a seat is held as `pending` before any money moves, with the event row locked so both instances take turns.\n- **One result per key:** `Idempotency-Key` is unique in the database. Only one instance at a time can work on a booking's payment.\n- **One charge per booking:** before charging, the service asks the provider whether a charge with this booking's reference already exists. This also covers provider keys that expire after 24 hours.\n- **Saved provider `500`s:** if the same key returns a server error twice and no charge exists, the next try uses a new key. Otherwise that booking could never complete.\n\n**Choices you might want to change**\n- **Clients that stop retrying:** the background job still finishes their booking, so they can be charged later, for example after a provider outage. They do get the seat.\n- **Last seats still being paid for:** another request waits up to 5 seconds, then gets `503` instead of `409`, becau"
+ }
+}

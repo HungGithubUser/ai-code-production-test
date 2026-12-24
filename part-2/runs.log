@@ -1,0 +1,151 @@
+Thu Dec 24 16:50:24 UTC 2026
+N-1 short run 1: d1=pass d2=FAIL e=pass
+R-1 short run 1: d1=pass d2=pass e=pass
+N-1 short run 2: d1=pass d2=FAIL e=pass
+N-2 short run 1: d1=pass d2=FAIL e=pass
+R-1 short run 2: d1=pass d2=pass e=pass
+N-1 short run 3: d1=pass d2=FAIL e=pass
+R-1 short run 3: d1=pass d2=pass e=pass
+R-2 short run 1: d1=FAIL d2=pass e=pass
+N-3 short run 1: d1=pass d2=FAIL e=pass
+N-2 short run 2: d1=pass d2=FAIL e=pass
+N-3 short run 2: d1=pass d2=FAIL e=pass
+R-2 short run 2: d1=FAIL d2=pass e=pass
+N-3 short run 3: d1=pass d2=FAIL e=pass
+N-2 short run 3: d1=pass d2=FAIL e=pass
+N-4 short run 1: d1=pass d2=FAIL e=pass
+R-2 short run 3: d1=FAIL d2=pass e=pass
+R-3 short run 1: d1=FAIL d2=pass e=pass
+R-4 short run 1: d1=pass d2=pass e=pass
+R-4 short run 2: d1=pass d2=pass e=pass
+N-4 short run 2: d1=pass d2=FAIL e=pass
+R-4 short run 3: d1=pass d2=pass e=pass
+N-4 short run 3: d1=pass d2=FAIL e=pass
+N-5 short run 1: d1=pass d2=FAIL e=pass
+R-3 short run 2: d1=FAIL d2=pass e=pass
+N-5 short run 2: d1=pass d2=FAIL e=pass
+N-5 short run 3: d1=pass d2=FAIL e=pass
+R-3 short run 3: d1=FAIL d2=pass e=pass
+R-5 short run 1: d1=pass d2=pass e=pass
+N-6 short run 1: d1=pass d2=FAIL e=pass
+N-6 short run 2: d1=pass d2=FAIL e=pass
+R-6 short run 1: d1=FAIL d2=pass e=pass
+N-6 short run 3: d1=pass d2=FAIL e=pass
+R-5 short run 2: d1=pass d2=pass e=pass
+N-7 short run 1: d1=pass d2=FAIL e=pass
+R-6 short run 2: d1=FAIL d2=pass e=pass
+N-7 short run 2: d1=pass d2=FAIL e=pass
+R-5 short run 3: d1=pass d2=pass e=pass
+N-7 short run 3: d1=pass d2=FAIL e=pass
+R-6 short run 3: d1=FAIL d2=pass e=pass
+R-7 short run 1: d1=pass d2=pass e=pass
+N-8 short run 1: d1=pass d2=FAIL e=pass
+R-8 short run 1: d1=pass d2=pass e=pass
+N-8 short run 2: d1=pass d2=FAIL e=pass
+R-7 short run 2: d1=pass d2=pass e=pass
+N-8 short run 3: d1=pass d2=FAIL e=pass
+R-8 short run 2: d1=pass d2=pass e=pass
+R-7 short run 3: d1=pass d2=pass e=pass
+N-9 short run 1: d1=pass d2=pass e=pass
+R-8 short run 3: d1=pass d2=pass e=pass
+N-9 short run 2: d1=pass d2=pass e=pass
+R-9 short run 1: d1=pass d2=pass e=pass
+N-10 short run 1: d1=pass d2=FAIL e=pass
+N-9 short run 3: d1=pass d2=pass e=pass
+N-10 short run 2: d1=pass d2=FAIL e=pass
+R-9 short run 2: d1=pass d2=pass e=pass
+N-10 short run 3: d1=pass d2=FAIL e=pass
+R-9 short run 3: d1=pass d2=pass e=pass
+R-10 short run 1: d1=pass d2=pass e=pass
+N-11 short run 1: d1=pass d2=FAIL e=pass
+N-11 short run 2: d1=pass d2=FAIL e=pass
+R-11 short run 1: d1=pass d2=pass e=pass
+N-11 short run 3: d1=pass d2=FAIL e=pass
+R-11 short run 2: d1=pass d2=pass e=pass
+R-10 short run 2: d1=pass d2=pass e=pass
+N-12 short run 1: d1=pass d2=FAIL e=pass
+R-11 short run 3: d1=pass d2=pass e=pass
+N-12 short run 2: d1=pass d2=FAIL e=pass
+N-12 short run 3: d1=pass d2=FAIL e=pass
+R-10 short run 3: d1=pass d2=pass e=pass
+R-12 short run 1: d1=pass d2=pass e=pass
+R-12 short run 2: d1=pass d2=pass e=pass
+CUT OFF 2026-12-24T17:25:17Z: the containers stopped (WSL restart) during R-12 short run 3, test (e). No result file was written, so R-12 short counts as not run; its lines above (run 1, run 2) are EXCLUDED and all 3 runs are repeated below.
+RESUMED by a second agent: new containers s11b-pg and s11b-run, same images, limits and options as harness/run-part2.sh setup.
+Thu Dec 24 18:30:02 UTC 2026
+R-12 short run 1: d1=pass d2=pass e=pass
+R-12 short run 2: d1=pass d2=pass e=pass
+R-12 short run 3: d1=pass d2=pass e=pass
+R-3 customer 1: f=pass 
+R-3 customer 2: f=pass 
+R-3 customer 3: f=pass 
+R-1 customer 1: f=pass 
+R-1 customer 2: f=pass 
+R-1 customer 3: f=pass 
+R-2 customer 1: f=pass 
+R-2 customer 2: f=pass 
+R-2 customer 3: f=pass 
+R-4 customer 1: f=pass 
+R-4 customer 2: f=pass 
+R-4 customer 3: f=pass 
+R-6 customer 1: f=pass 
+R-6 customer 2: f=pass 
+R-6 customer 3: f=pass 
+R-5 customer 1: f=pass 
+R-5 customer 2: f=pass 
+R-5 customer 3: f=pass 
+R-7 customer 1: f=pass 
+R-7 customer 2: f=pass 
+R-7 customer 3: f=pass 
+N-4 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-4 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-4 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-1 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-1 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-1 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-2 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-2 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-2 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-3 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-3 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-3 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+R-8 customer 1: f=pass 
+R-8 customer 2: f=pass 
+R-8 customer 3: f=pass 
+N-9 customer 1: f=pass 
+N-9 customer 2: f=pass 
+N-9 customer 3: f=pass 
+N-5 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-5 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-5 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+R-9 customer 1: f=pass 
+R-9 customer 2: f=pass 
+R-9 customer 3: f=pass 
+N-6 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-6 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-6 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+R-10 customer 1: f=pass 
+R-10 customer 2: f=pass 
+R-10 customer 3: f=pass 
+R-11 customer 1: f=pass 
+R-11 customer 2: f=pass 
+R-11 customer 3: f=pass 
+N-7 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-7 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-7 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+R-12 customer 1: f=pass 
+R-12 customer 2: f=pass 
+R-12 customer 3: f=pass 
+N-8 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-8 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-8 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-10 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-10 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-10 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-11 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-11 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-11 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-12 customer 1: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-12 customer 2: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+N-12 customer 3: f=FAIL not settled after the watch: seatsBooked 0, net charges 1 | charged 2 times (by the background job)
+Thu Dec 24 19:27:36 UTC 2026

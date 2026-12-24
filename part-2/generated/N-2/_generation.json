@@ -1,0 +1,17 @@
+{
+ "arm": "N",
+ "n": 2,
+ "date": "2026-12-24T16:25:25.006Z",
+ "generation": {
+  "seconds": 107,
+  "exit": 0,
+  "isError": false,
+  "turns": 7,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 17380,
+  "permissionDenials": [],
+  "finalText": "I wrote the booking service in the current directory. I couldn't run anything here, so **it has not been compiled or tested**. I checked it by reading through it only, so run `dotnet build` first.\n\n| File | Contents |\n|---|---|\n| `Program.cs` | Configuration and the three endpoints |\n| `Bookings.cs` | Booking flow and background recovery |\n| `Store.cs` | Schema (created at startup) and SQL |\n| `PaymentClient.cs` | Calls to the payment provider |\n\n**How the rules are enforced**\n- **Capacity:** the service holds a seat before charging, while locking the event row. This works across both instances.\n- **Idempotency:** each `Idempotency-Key` is unique in the database, and its result is stored, including declined, sold out and unknown event.\n- **Single charge:** every charge attempt for a booking sends the booking ID as the provider's `Idempotency-Key`. Only one worker at a time may charge a given booking.\n- **No refunds:** a customer is only charged when a seat is already held for them, so there is nothing to refund.\n\n**Behaviour you might not expect**\n- **A booking can be confirmed after a `5xx`.** If the payment outcome is unknown (timeout, crash, provider error), the seat stays held. A background worker or the client's retry repeats the charge with the same key until there is a definite answer. So a client that gives up after a `5xx` can still end up booked and charged. If an error should instead mean \"cancel and refund\", that is a different design.\n- **Waiting for the last sea"
+ }
+}

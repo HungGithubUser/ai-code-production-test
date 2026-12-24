@@ -1,0 +1,17 @@
+{
+ "arm": "N",
+ "n": 4,
+ "date": "2026-12-24T16:29:42.491Z",
+ "generation": {
+  "seconds": 125,
+  "exit": 0,
+  "isError": false,
+  "turns": 8,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 20586,
+  "permissionDenials": [],
+  "finalText": "I've written the service, but I couldn't run commands here, so **it has not been compiled or run**. I checked the code by reading it. Start with `dotnet build`.\n\n**Files**\n- `Program.cs`: the three endpoints and startup.\n- `BookingProcessor.cs`: the booking flow.\n- `Store.cs`: the schema and SQL.\n- `PaymentClient.cs`: the call to the payment provider.\n- `PendingBookingWorker.cs`: finishes bookings that were left incomplete.\n\n**How the rules are met**\n- **No overbooking:** a seat is reserved as `pending` before any money moves, while the event row is locked. This works across both instances.\n- **One charge per booking:** the booking ID is sent to the provider as its `Idempotency-Key`, so repeating a charge after a timeout or crash takes no extra money.\n- **No charge without a booking:** the seat stays held until the provider gives a definite answer. The service therefore never needs to refund, and doesn't use the provider's lookup or refund endpoints.\n- **Repeated keys:** every final answer is stored under the key, including `409`, `402`, `404` and `400`. A `5xx` isn't final, so a retry continues the same booking.\n\nThis all relies on the provider honouring its idempotency key, including when a repeat arrives while the first request is still being processed.\n\n**Choices you might want to change**\n- **Late charges:** if a payment's outcome is unknown and the client never retries, the background worker retries it until the provider answers. After a long provider outage, a customer"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "arm": "N",
+ "n": 1,
+ "date": "2026-12-24T16:25:44.353Z",
+ "generation": {
+  "seconds": 126,
+  "exit": 0,
+  "isError": false,
+  "turns": 8,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 21266,
+  "permissionDenials": [],
+  "finalText": "I've written the service, but I couldn't run commands, so **it has not been built or run**. I checked it for compile errors by reading it only, so run `dotnet build` first.\n\n**How it meets the money and seat rules**\n- **Seat first, then charge.** A seat is taken in one database transaction before the provider is called, so two instances can't oversell and a successful charge always has a seat.\n- **One charge per booking.** The booking ID is sent as the provider's `Idempotency-Key`, so retries after timeouts or crashes don't take money twice.\n- **One worker at a time.** Only one request on either instance can be charging a given booking. A duplicate request waits up to 15 seconds for the result, then gets `503`.\n- **Unclear payment results.** If the provider times out or errors, the client gets `503` and the seat stays held until the provider answers \"succeeded\" or \"declined\".\n\n**Behaviour you might not expect**\n- **Late charges:** if a client gets a `503` and never retries, a background job still finishes the booking. That can charge the customer later, and they then have a confirmed booking. If you'd rather expire and refund these, that's a change to make before going live.\n- **Sold out during payment:** seats held by unfinished payments count as taken, so someone can get `409` for a seat that is freed moments later by a decline. That `409` stays the answer for their key.\n- **Long provider outage:** held seats stay held until the provider is reachable again.\n\n**Choices I mad"
+ }
+}

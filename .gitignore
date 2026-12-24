@@ -4,3 +4,4 @@ out/
 node_modules/
 *.log
 .build/
+!part-2/*.log

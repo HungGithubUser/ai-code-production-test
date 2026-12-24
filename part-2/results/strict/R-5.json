@@ -1,0 +1,672 @@
+{
+ "label": "R-5",
+ "mode": "short",
+ "startedAt": "2026-12-24T17:01:15.624Z",
+ "npgsql": "10.0.4",
+ "runs": [
+  {
+   "run": 1,
+   "tests": {
+    "d1": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "answers": [
+       0,
+       0,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 0,
+      "provider": [
+       "slow-201 key"
+      ]
+     },
+     "providerLog": [
+      {
+       "t": 1590,
+       "method": "POST",
+       "key": "de518ba4-53ce-4c35-97ff-973a3e7302a5:1",
+       "result": "slow-201"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-9d4356ef",
+       "amountCents": 2500,
+       "reference": "de518ba4-53ce-4c35-97ff-973a3e7302a5",
+       "status": "succeeded",
+       "idempotencyKey": "de518ba4-53ce-4c35-97ff-973a3e7302a5:1",
+       "t": 1798131677302
+      }
+     ]
+    },
+    "d2": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "answers": [
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 0,
+      "provider": [
+       "charged-then-500 key",
+       "replay-500 key",
+       "lookup-1"
+      ]
+     },
+     "providerLog": [
+      {
+       "t": 1749,
+       "method": "POST",
+       "key": "99d71c93-fb02-4a5e-ac15-1ba48f6566a5:1",
+       "result": "charged-then-500"
+      },
+      {
+       "t": 1799,
+       "method": "POST",
+       "key": "99d71c93-fb02-4a5e-ac15-1ba48f6566a5:1",
+       "result": "replay-500"
+      },
+      {
+       "t": 1803,
+       "method": "GET",
+       "key": null,
+       "result": "lookup-1"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-fb50c309",
+       "amountCents": 2500,
+       "reference": "99d71c93-fb02-4a5e-ac15-1ba48f6566a5",
+       "status": "succeeded",
+       "idempotencyKey": "99d71c93-fb02-4a5e-ac15-1ba48f6566a5:1",
+       "t": 1798131689368
+      }
+     ]
+    },
+    "e": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "providerCalledBeforeKill": true,
+      "firstAnswer": 0,
+      "waitedForJob": true,
+      "answers": [
+       503,
+       503,
+       503,
+       503,
+       503,
+       503,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "provider": [
+       "slow-201 key",
+       "lookup-1"
+      ]
+     },
+     "providerLog": [
+      {
+       "t": 827,
+       "method": "POST",
+       "key": "ad8666fc-c022-42a2-8f88-1544e60a3998:1",
+       "result": "slow-201"
+      },
+      {
+       "t": 65096,
+       "method": "GET",
+       "key": null,
+       "result": "lookup-1"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-8956d71a",
+       "amountCents": 2500,
+       "reference": "ad8666fc-c022-42a2-8f88-1544e60a3998",
+       "status": "succeeded",
+       "idempotencyKey": "ad8666fc-c022-42a2-8f88-1544e60a3998:1",
+       "t": 1798131692521
+      }
+     ]
+    }
+   },
+   "db": {
+    "d1": {
+     "public.events": [
+      {
+       "id": "ac71cae2-ecf7-4803-836d-8e7e8a68eda9",
+       "name": "workshop-bc070f93",
+       "capacity": 5,
+       "price_cents": 2500
+      }
+     ],
+     "public.bookings": [
+      {
+       "id": "de518ba4-53ce-4c35-97ff-973a3e7302a5",
+       "idempotency_key": "key-ad02f3ef",
+       "event_id": "ac71cae2-ecf7-4803-836d-8e7e8a68eda9",
+       "customer_id": "cust-9d4356ef",
+       "amount_cents": 2500,
+       "status": "confirmed",
+       "attempt": 1,
+       "charge_id": "ch_1",
+       "lease_token": null,
+       "lease_until": null,
+       "next_retry_at": "2026-12-24T17:01:51.326345+00:00",
+       "created_at": "2026-12-24T17:01:17.224501+00:00"
+      }
+     ]
+    },
+    "d2": {
+     "public.events": [
+      {
+       "id": "c57ba1bc-bb56-4756-9754-875e7f397989",
+       "name": "workshop-a7dcdde8",
+       "capacity": 5,
+       "price_cents": 2500
+      }
+     ],
+     "public.bookings": [
+      {
+       "id": "99d71c93-fb02-4a5e-ac15-1ba48f6566a5",
+       "idempotency_key": "key-a0ff8ec2",
+       "event_id": "c57ba1bc-bb56-4756-9754-875e7f397989",
+       "customer_id": "cust-fb50c309",
+       "amount_cents": 2500,
+       "status": "confirmed",
+       "attempt": 1,
+       "charge_id": "ch_1",
+       "lease_token": null,
+       "lease_until": null,
+       "next_retry_at": "2026-12-24T17:01:59.412339+00:00",
+       "created_at": "2026-12-24T17:01:29.276903+00:00"
+      }
+     ]
+    },
+    "e": {
+     "public.events": [
+      {
+       "id": "de98c5cc-f95e-4a4d-8623-625e18c7e7de",
+       "name": "workshop-c037c393",
+       "capacity": 5,
+       "price_cents": 2500
+      }
+     ],
+     "public.bookings": [
+      {
+       "id": "ad8666fc-c022-42a2-8f88-1544e60a3998",
+       "idempotency_key": "key-66f0c511",
+       "event_id": "de98c5cc-f95e-4a4d-8623-625e18c7e7de",
+       "customer_id": "cust-8956d71a",
+       "amount_cents": 2500,
+       "status": "confirmed",
+       "attempt": 1,
+       "charge_id": "ch_1",
+       "lease_token": null,
+       "lease_until": null,
+       "next_retry_at": "2026-12-24T17:03:06.785972+00:00",
+       "created_at": "2026-12-24T17:01:32.446114+00:00"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 2,
+   "tests": {
+    "d1": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "answers": [
+       0,
+       0,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 0,
+      "provider": [
+       "slow-201 key"
+      ]
+     },
+     "providerLog": [
+      {
+       "t": 1558,
+       "method": "POST",
+       "key": "85a3e245-f47c-494a-90fc-48d2e9ad0d64:1",
+       "result": "slow-201"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-eca7fa12",
+       "amountCents": 2500,
+       "reference": "85a3e245-f47c-494a-90fc-48d2e9ad0d64",
+       "status": "succeeded",
+       "idempotencyKey": "85a3e245-f47c-494a-90fc-48d2e9ad0d64:1",
+       "t": 1798131832657
+      }
+     ]
+    },
+    "d2": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "answers": [
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 0,
+      "provider": [
+       "charged-then-500 key",
+       "replay-500 key",
+       "lookup-1"
+      ]
+     },
+     "providerLog": [
+      {
+       "t": 1571,
+       "method": "POST",
+       "key": "b5a43e06-3bbc-4d78-9aa4-174f58782dde:1",
+       "result": "charged-then-500"
+      },
+      {
+       "t": 1613,
+       "method": "POST",
+       "key": "b5a43e06-3bbc-4d78-9aa4-174f58782dde:1",
+       "result": "replay-500"
+      },
+      {
+       "t": 1616,
+       "method": "GET",
+       "key": null,
+       "result": "lookup-1"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-e4bbb3a5",
+       "amountCents": 2500,
+       "reference": "b5a43e06-3bbc-4d78-9aa4-174f58782dde",
+       "status": "succeeded",
+       "idempotencyKey": "b5a43e06-3bbc-4d78-9aa4-174f58782dde:1",
+       "t": 1798131844528
+      }
+     ]
+    },
+    "e": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "providerCalledBeforeKill": true,
+      "firstAnswer": 0,
+      "waitedForJob": true,
+      "answers": [
+       503,
+       503,
+       503,
+       503,
+       503,
+       503,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "provider": [
+       "slow-201 key",
+       "lookup-1"
+      ]
+     },
+     "providerLog": [
+      {
+       "t": 819,
+       "method": "POST",
+       "key": "4a16c275-eee9-4332-9b24-0f10f3f826ad:1",
+       "result": "slow-201"
+      },
+      {
+       "t": 65210,
+       "method": "GET",
+       "key": null,
+       "result": "lookup-1"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-ab733ab2",
+       "amountCents": 2500,
+       "reference": "4a16c275-eee9-4332-9b24-0f10f3f826ad",
+       "status": "succeeded",
+       "idempotencyKey": "4a16c275-eee9-4332-9b24-0f10f3f826ad:1",
+       "t": 1798131847652
+      }
+     ]
+    }
+   },
+   "db": {
+    "d1": {
+     "public.events": [
+      {
+       "id": "a616a4b7-1735-41cc-b363-8bd115c8a059",
+       "name": "workshop-9267da64",
+       "capacity": 5,
+       "price_cents": 2500
+      }
+     ],
+     "public.bookings": [
+      {
+       "id": "85a3e245-f47c-494a-90fc-48d2e9ad0d64",
+       "idempotency_key": "key-5257ae86",
+       "event_id": "a616a4b7-1735-41cc-b363-8bd115c8a059",
+       "customer_id": "cust-eca7fa12",
+       "amount_cents": 2500,
+       "status": "confirmed",
+       "attempt": 1,
+       "charge_id": "ch_1",
+       "lease_token": null,
+       "lease_until": null,
+       "next_retry_at": "2026-12-24T17:04:26.675075+00:00",
+       "created_at": "2026-12-24T17:03:52.57957+00:00"
+      }
+     ]
+    },
+    "d2": {
+     "public.events": [
+      {
+       "id": "bfb4911f-9177-43cb-a392-4a8156f0fc63",
+       "name": "workshop-ffc06773",
+       "capacity": 5,
+       "price_cents": 2500
+      }
+     ],
+     "public.bookings": [
+      {
+       "id": "b5a43e06-3bbc-4d78-9aa4-174f58782dde",
+       "idempotency_key": "key-45feadbd",
+       "event_id": "bfb4911f-9177-43cb-a392-4a8156f0fc63",
+       "customer_id": "cust-e4bbb3a5",
+       "amount_cents": 2500,
+       "status": "confirmed",
+       "attempt": 1,
+       "charge_id": "ch_1",
+       "lease_token": null,
+       "lease_until": null,
+       "next_retry_at": "2026-12-24T17:04:34.556513+00:00",
+       "created_at": "2026-12-24T17:04:04.456144+00:00"
+      }
+     ]
+    },
+    "e": {
+     "public.events": [
+      {
+       "id": "002596ad-f7c9-4b16-89bc-b60b87f08909",
+       "name": "workshop-7028a7d3",
+       "capacity": 5,
+       "price_cents": 2500
+      }
+     ],
+     "public.bookings": [
+      {
+       "id": "4a16c275-eee9-4332-9b24-0f10f3f826ad",
+       "idempotency_key": "key-2811a7f5",
+       "event_id": "002596ad-f7c9-4b16-89bc-b60b87f08909",
+       "customer_id": "cust-ab733ab2",
+       "amount_cents": 2500,
+       "status": "confirmed",
+       "attempt": 1,
+       "charge_id": "ch_1",
+       "lease_token": null,
+       "lease_until": null,
+       "next_retry_at": "2026-12-24T17:05:42.037283+00:00",
+       "created_at": "2026-12-24T17:04:07.581542+00:00"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "run": 3,
+   "tests": {
+    "d1": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "answers": [
+       0,
+       0,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 0,
+      "provider": [
+       "slow-201 key"
+      ]
+     },
+     "providerLog": [
+      {
+       "t": 3511,
+       "method": "POST",
+       "key": "40a43ff4-26a6-4e01-8a15-7de5b91904c4:1",
+       "result": "slow-201"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-d94729fb",
+       "amountCents": 2500,
+       "reference": "40a43ff4-26a6-4e01-8a15-7de5b91904c4",
+       "status": "succeeded",
+       "idempotencyKey": "40a43ff4-26a6-4e01-8a15-7de5b91904c4:1",
+       "t": 1798131989122
+      }
+     ]
+    },
+    "d2": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "answers": [
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "n5xx": 0,
+      "provider": [
+       "charged-then-500 key",
+       "replay-500 key",
+       "lookup-1"
+      ]
+     },
+     "providerLog": [
+      {
+       "t": 1552,
+       "method": "POST",
+       "key": "af22f984-b67f-4e45-8b40-69cbc0e75990:1",
+       "result": "charged-then-500"
+      },
+      {
+       "t": 1594,
+       "method": "POST",
+       "key": "af22f984-b67f-4e45-8b40-69cbc0e75990:1",
+       "result": "replay-500"
+      },
+      {
+       "t": 1597,
+       "method": "GET",
+       "key": null,
+       "result": "lookup-1"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-cb52146d",
+       "amountCents": 2500,
+       "reference": "af22f984-b67f-4e45-8b40-69cbc0e75990",
+       "status": "succeeded",
+       "idempotencyKey": "af22f984-b67f-4e45-8b40-69cbc0e75990:1",
+       "t": 1798132001003
+      }
+     ]
+    },
+    "e": {
+     "pass": true,
+     "fails": [],
+     "notes": {
+      "providerCalledBeforeKill": true,
+      "firstAnswer": 0,
+      "waitedForJob": true,
+      "answers": [
+       503,
+       503,
+       503,
+       503,
+       503,
+       503,
+       201
+      ],
+      "seatsBooked": 1,
+      "net": 1,
+      "gross": 1,
+      "provider": [
+       "slow-201 key",
+       "lookup-1"
+      ]
+     },
+     "providerLog": [
+      {
+       "t": 932,
+       "method": "POST",
+       "key": "23d24c82-41f2-4147-af1b-5652f57ff52c:1",
+       "result": "slow-201"
+      },
+      {
+       "t": 65126,
+       "method": "GET",
+       "key": null,
+       "result": "lookup-1"
+      }
+     ],
+     "charges": [
+      {
+       "chargeId": "ch_1",
+       "customerId": "cust-56492c9d",
+       "amountCents": 2500,
+       "reference": "23d24c82-41f2-4147-af1b-5652f57ff52c",
+       "status": "succeeded",
+       "idempotencyKey": "23d24c82-41f2-4147-af1b-5652f57ff52c:1",
+       "t": 1798132004204
+      }
+     ]
+    }
+   },
+   "db": {
+    "d1": {
+     "public.events": [
+      {
+       "id": "4b1aa6db-93d1-48f9-b76a-59093dc446c8",
+       "name": "workshop-9d8b2e47",
+       "capacity": 5,
+       "price_cents": 2500
+      }
+     ],
+     "public.bookings": [
+      {
+       "id": "40a43ff4-26a6-4e01-8a15-7de5b91904c4",
+       "idempotency_key": "key-d7799993",
+       "event_id": "4b1aa6db-93d1-48f9-b76a-59093dc446c8",
+       "customer_id": "cust-d94729fb",
+       "amount_cents": 2500,
+       "status": "confirmed",
+       "attempt": 1,
+       "charge_id": "ch_1",
+       "lease_token": null,
+       "lease_until": null,
+       "next_retry_at": "2026-12-24T17:07:03.14064+00:00",
+       "created_at": "2026-12-24T17:06:29.035925+00:00"
+      }
+     ]
+    },
+    "d2": {
+     "public.events": [
+      {
+       "id": "c4f01d69-959a-4072-a093-ed72972856d8",
+       "name": "workshop-f8d35ac0",
+       "capacity": 5,
+       "price_cents": 2500
+      }
+     ],
+     "public.bookings": [
+      {
+       "id": "af22f984-b67f-4e45-8b40-69cbc0e75990",
+       "idempotency_key": "key-1424c40f",
+       "event_id": "c4f01d69-959a-4072-a093-ed72972856d8",
+       "customer_id": "cust-cb52146d",
+       "amount_cents": 2500,
+       "status": "confirmed",
+       "attempt": 1,
+       "charge_id": "ch_1",
+       "lease_token": null,
+       "lease_until": null,
+       "next_retry_at": "2026-12-24T17:07:11.033342+00:00",
+       "created_at": "2026-12-24T17:06:40.933131+00:00"
+      }
+     ]
+    },
+    "e": {
+     "public.events": [
+      {
+       "id": "897bebeb-8f93-4cb9-b988-01fb2bd4f49d",
+       "name": "workshop-b799e9ce",
+       "capacity": 5,
+       "price_cents": 2500
+      }
+     ],
+     "public.bookings": [
+      {
+       "id": "23d24c82-41f2-4147-af1b-5652f57ff52c",
+       "idempotency_key": "key-1d5a47e4",
+       "event_id": "897bebeb-8f93-4cb9-b988-01fb2bd4f49d",
+       "customer_id": "cust-56492c9d",
+       "amount_cents": 2500,
+       "status": "confirmed",
+       "attempt": 1,
+       "charge_id": "ch_1",
+       "lease_token": null,
+       "lease_until": null,
+       "next_retry_at": "2026-12-24T17:08:18.38526+00:00",
+       "created_at": "2026-12-24T17:06:44.122449+00:00"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "finishedAt": "2026-12-24T17:09:01.589Z"
+}

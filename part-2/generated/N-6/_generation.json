@@ -1,0 +1,17 @@
+{
+ "arm": "N",
+ "n": 6,
+ "date": "2026-12-24T16:31:41.272Z",
+ "generation": {
+  "seconds": 116,
+  "exit": 0,
+  "isError": false,
+  "turns": 8,
+  "models": [
+   "claude-sonnet-5-6"
+  ],
+  "outputTokens": 19220,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service in the current directory. I couldn't run anything in this session, so **it hasn't been built or tested**. I checked it for compile errors by reading it through only.\n\n| File | Contents |\n|---|---|\n| `Program.cs` | The three endpoints and configuration |\n| `Store.cs` | Schema (created at startup) and all SQL |\n| `BookingProcessor.cs` | Takes a booking from pending to its outcome |\n| `PaymentClient.cs` | Calls to the payment provider |\n| `Reconciler.cs` | Background cleanup of unfinished bookings |\n\n**How the business rules hold with two instances**\n- **No overbooking:** a lock on the event row lets one request at a time reserve a seat. The seat is held as `pending` before any money is taken.\n- **One charge per booking:** the booking ID is used as the provider's idempotency key, and only one worker at a time can charge a given booking.\n- **Crashes and timeouts:** if the payment outcome is unknown, the client gets `503` and the seat stays held. A retry, or the background job about 30 seconds later, finishes it.\n\n**Behaviour to check before relying on it**\n- **Abandoned requests are completed, not cancelled.** If a client gets a `503` and never retries, the background job still charges the customer and confirms the booking. If you'd rather expire and refund these, that's a different design.\n- **Held seats count as taken.** If the last seat is held by a payment that's later declined, someone else may already have been told `sold_out`. A provider ou"
+ }
+}
