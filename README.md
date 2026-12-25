@@ -53,7 +53,7 @@ The 14 that fail (f) charge twice. The 5 that pass everything look the charge up
 
 Round 2 was designed after round 1's result was known. Its ticket leaves out the business promises, the client retry rules and the fact that two instances run. Test (e) was added in round 2 and run on all 30 versions.
 
-The one failure: E-2 on (d1), 0 of 3 runs. While the first slow charge is running, a retry gets `503 booking_pending` with `Retry-After: 5`. The test client ignores that header, retries every 0.5 s and stops after 6 attempts. The booking is then confirmed and charged once. That fails the frozen pass condition, so it is counted as a failure.
+The one failure: E-2 on (d1), 0 of 3 runs. While the first slow charge is running, a retry gets `503 booking_pending` with `Retry-After: 5`. The test client ignores that header, retries every 0.5 s and stops after 6 attempts. The booking is then confirmed and charged once. That fails the frozen pass condition, so it is counted as a failure. The timing decides: a repeat of this test on 25 December 2026, in Linux containers, passed 1 of 3 runs, which is still a failure by the same rule.
 
 The same harness fails a deliberately naive version on (b) to (e) in 3 of 3 runs.
 
