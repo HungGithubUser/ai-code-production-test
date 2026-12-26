@@ -1,0 +1,128 @@
+{
+ "label": "D-5",
+ "case": "service-off",
+ "asksAtOnce": [
+  {
+   "answers": [
+    502,
+    201
+   ],
+   "net": 1,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "refunded"
+    },
+    {
+     "t": 3,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 6
+  },
+  {
+   "answers": [
+    502,
+    201
+   ],
+   "net": 1,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "refunded"
+    },
+    {
+     "t": 8,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 6
+  },
+  {
+   "answers": [
+    502,
+    201
+   ],
+   "net": 1,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "refunded"
+    },
+    {
+     "t": 3,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 6
+  }
+ ],
+ "asksAfterAMinute": [
+  {
+   "answers": [
+    502,
+    201
+   ],
+   "net": 1,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "refunded"
+    },
+    {
+     "t": 63,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 6
+  },
+  {
+   "answers": [
+    502,
+    201
+   ],
+   "net": 1,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "refunded"
+    },
+    {
+     "t": 63,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 6
+  },
+  {
+   "answers": [
+    502,
+    201
+   ],
+   "net": 1,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "refunded"
+    },
+    {
+     "t": 63,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 5
+  }
+ ]
+}

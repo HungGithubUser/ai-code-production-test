@@ -1,0 +1,116 @@
+{
+ "label": "D-3",
+ "case": "service-off",
+ "asksAtOnce": [
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 2,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    },
+    {
+     "t": 3,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 2,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 1,
+     "status": "succeeded"
+    },
+    {
+     "t": 8,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 2,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    },
+    {
+     "t": 3,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 3
+  }
+ ],
+ "asksAfterAMinute": [
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 1,
+   "gross": 1,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 1,
+   "gross": 1,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 3
+  },
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 1,
+   "gross": 1,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 3
+  }
+ ]
+}

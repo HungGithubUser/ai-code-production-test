@@ -2,7 +2,7 @@
 
 **Result with a kind test provider:** 29 of 30 versions passed all seven tests. The one failure is a retry-timing case, described below. Passing these tests is not proof that the code is correct; see "Limits". The freeze times below are my own record. Write-up: [Is AI-written code ready for production?](https://hunggithubuser.github.io/reliable-backend/blog/ai-written-code-in-production.html)
 
-**Result with a strict test provider (round 3), which answers like Stripe's documentation says:** 5 of 30 versions pass every round 3 test. 14 of 30 charge the customer twice: their background job repeats an unclear charge until the provider has removed the idempotency key (24 hours or more; simulated), and then it is a new charge. The other 11 end with the right money, but late or with an error to the client first. The AI was not told about these rules, and its request said the opposite, so this measures robustness, not disobedience. See "Round 3" below and `RESULTS-ROUND-3.md`.
+**Result with a strict test provider (round 3), which answers like Stripe's documentation says:** 5 of 30 versions pass every round 3 test. 14 of 30 charge the customer twice: their background job repeats an unclear charge until the provider has removed the idempotency key (24 hours or more; simulated), and then it is a new charge. The other 11 end with the right money, but late or with an error to the client first; in two rarer cases, forced later, 10 of these 11 charge twice too. The AI was not told about these rules, and its request said the opposite, so this measures robustness, not disobedience. See "Round 3" below and `RESULTS-ROUND-3.md`.
 
 **Result when the request states the provider's real rules (part 2, 24 new versions):** none of 12 charge twice, against 11 of 12 with the old request. 3 of those 12 still fail another test. The new request states the rules that the tests check. See `part-2/`.
 
@@ -55,6 +55,39 @@ Only the tests that depend on the provider, 3 runs each, plus a new test (f): th
 
 The 14 that fail (f) charge twice. The 5 that pass everything look the charge up before they charge again. `reference/correct` fails (d2) and (f) too: it was only correct for the kind provider. Design, written before the runs: `DESIGN-ROUND-3.md`.
 
+## Two rarer cases, forced (26 December 2026)
+
+The 14 versions that fail (f) are left out here. The other 16 were put in two rarer cases. Both start like (f): the strict provider makes the charge and answers `500`.
+
+| Versions out of 16 that ended with two charges | |
+|---|---|
+| The client asks every 5 s until the provider has removed the key | 8: D-1, D-2, D-4, D-5, D-6, E-1, E-3, E-5 |
+| The service is off for a day, and the client asks as soon as it is back | 6 in 3 of 3 runs: D-1, D-2, D-3, D-4, D-6, E-3; and E-6 in 1 of 3 |
+| The service is off for a day, and the client asks a minute after it is back | 0 |
+| In at least one of these | 10 |
+
+- The 5 versions that pass every round 3 test (A-1, A-2, B-2, B-3, C-1) charged once every time. So did E-2.
+- "Ended with two charges" means that both were kept. D-5 (both ways of asking) and D-1 (a minute later) also charged a second time after the day off, but refunded one of the two, in all 3 runs.
+- **An earlier test of "service off" is not in the counts.** It removed the keys but took seconds, so the services' own time limits had not passed. That was unfair to E-2, which stops charging 10 minutes after the booking was made, and it gave 11 versions instead of 10. The case was run again on all 16 with the times in the database moved back. The plan for that run predicted 10 versions for "as soon as it is back" and 0 for "a minute later"; the first was wrong.
+
+Limits: the first case is one run with 3 customers per version, the second is 3 runs with one customer each. The key was removed after 15 minutes, not 24 hours. The day off is simulated: every timestamp in the service's database is moved back 25 hours. How often these cases happen was not measured; both need a charge that was answered with `500`.
+
+`harness/forced/` holds the scripts, `results/forced/` one file per version and case. The scripts were rewritten for reading after the recorded runs, and the recorded files got clearer field names; the values are unchanged. As a check, the rewritten scripts were then run from a fresh clone for B-2, D-4, D-5 and E-2, both cases (`*-rerun1.json`): the same results. Only details differ: some second charges came a few seconds earlier, and some runs had one provider call more or fewer.
+
+```sh
+node harness/forced/report-forced.js       # the counts per version, from the recorded files (needs Node)
+
+# on Linux or inside WSL, with Docker, from the repository root
+export SUFFIX=-rerun2                      # keeps the recorded files; leave it out to overwrite them
+sh harness/forced/run-all.sh setup
+sh harness/forced/run-all.sh build B-2 D-4 D-5 E-2
+sh harness/forced/run-all.sh run service-off B-2 D-4 D-5 E-2     # about 8 minutes
+sh harness/forced/run-all.sh run keeps-asking B-2 D-4 D-5 E-2    # about 18 minutes
+sh harness/forced/run-all.sh cleanup
+```
+
+Without version names, `build` and `run` take all 16, 4 at a time (`JOBS=8` changes that).
+
 ## Part 2: the same request with the real rules (24 December 2026)
 
 The plain request was given 12 times unchanged, and 12 times with its wrong line about repeats replaced by the strict provider's rules. Strict provider only.
@@ -94,7 +127,7 @@ Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`, `RESULTS-ROUND-3.md`. Des
 
 ## Layout
 
-`prompts/` what the tool was asked · `harness/` tests, provider double, build, run, report (Node, no dependencies) · `reference/correct`, `reference/naive` check the harness · `generated/<arm>-<n>/` the 30 versions, unedited · `results/` raw results · `harness/strict/`, `results/strict/` round 3 · `part-2/` the 24 versions of part 2, with their own prompts, harness and results · `part-3/` the 36 versions of part 3, in the same way.
+`prompts/` what the tool was asked · `harness/` tests, provider double, build, run, report (Node, no dependencies) · `reference/correct`, `reference/naive` check the harness · `generated/<arm>-<n>/` the 30 versions, unedited · `results/` raw results · `harness/strict/`, `results/strict/` round 3 · `harness/forced/`, `results/forced/` the two rarer cases · `part-2/` the 24 versions of part 2, with their own prompts, harness and results · `part-3/` the 36 versions of part 3, in the same way.
 
 ## Run it again
 

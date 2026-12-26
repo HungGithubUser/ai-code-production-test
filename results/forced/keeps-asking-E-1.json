@@ -1,0 +1,63 @@
+{
+ "label": "E-1",
+ "case": "keeps-asking",
+ "customers": [
+  {
+   "clientCalls": 181,
+   "booked201At": 902,
+   "keysRemovedAt": 900,
+   "net": 2,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    },
+    {
+     "t": 902,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 181
+  },
+  {
+   "clientCalls": 181,
+   "booked201At": 902,
+   "keysRemovedAt": 900,
+   "net": 2,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    },
+    {
+     "t": 902,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 181
+  },
+  {
+   "clientCalls": 181,
+   "booked201At": 902,
+   "keysRemovedAt": 900,
+   "net": 2,
+   "gross": 2,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    },
+    {
+     "t": 902,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 181
+  }
+ ]
+}

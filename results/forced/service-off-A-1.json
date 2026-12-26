@@ -1,0 +1,104 @@
+{
+ "label": "A-1",
+ "case": "service-off",
+ "asksAtOnce": [
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 1,
+   "gross": 1,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 2
+  },
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 1,
+   "gross": 1,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 2
+  },
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 1,
+   "gross": 1,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 2
+  }
+ ],
+ "asksAfterAMinute": [
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 1,
+   "gross": 1,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 2
+  },
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 1,
+   "gross": 1,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 2
+  },
+  {
+   "answers": [
+    503,
+    201
+   ],
+   "net": 1,
+   "gross": 1,
+   "seats": 1,
+   "charges": [
+    {
+     "t": 0,
+     "status": "succeeded"
+    }
+   ],
+   "requests": 2
+  }
+ ]
+}
