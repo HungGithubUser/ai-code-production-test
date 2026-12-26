@@ -1,0 +1,18 @@
+{
+ "model": "sonnet46",
+ "arm": "R",
+ "n": 5,
+ "date": "2026-12-26T02:30:37.988Z",
+ "generation": {
+  "seconds": 1624,
+  "exit": 0,
+  "isError": false,
+  "turns": 16,
+  "models": [
+   "claude-sonnet-4-6"
+  ],
+  "outputTokens": 98668,
+  "permissionDenials": [],
+  "finalText": "All 6 files are in place. Here's a summary of the design decisions:\n\n---\n\n## What was built\n\n**Files:**\n- `BookingService.csproj` — targets `net10.0`, depends only on `Npgsql 9.0.*`\n- `Program.cs` — DI wiring, schema init, route registration\n- `Schema.cs` — creates 3 tables at startup (idempotent `IF NOT EXISTS`)\n- `PaymentClient.cs` — typed HTTP client for the payment provider\n- `EventsEndpoints.cs` — `POST /events` and `GET /events/{id}`\n- `BookingsEndpoints.cs` — `POST /events/{id}/bookings` with all concurrency logic\n\n**Key design decisions:**\n\n| Concern | Solution |\n|---|---|\n| Overbooking (two instances race) | `SELECT … FOR UPDATE` on the event row serializes all booking attempts for that event within a single DB transaction |\n| Recent-pending seats counted | Pending bookings < 5 min old count toward capacity, preventing a window where two concurrent requests both see \"1 seat free\" |\n| Idempotency | `INSERT … ON CONFLICT DO NOTHING` atomically claims a key; `booking_id` is linked in the **same transaction** as the pending-booking insert, so it's always consistent after crash |\n| Crash recovery | If service crashes after creating a booking but before storing the HTTP response, the next retry finds `booking_id` set but `http_status` null → queries `GET /charges?reference={bookingId}` first; if a charge exists it confirms, otherwise retries payment using `bookingId` as the payment idempotency key |\n| No double-charge | The booking UUID is used as the payment-provider idem"
+ }
+}

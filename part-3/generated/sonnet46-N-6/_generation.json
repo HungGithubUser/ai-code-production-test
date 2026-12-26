@@ -1,0 +1,18 @@
+{
+ "model": "sonnet46",
+ "arm": "N",
+ "n": 6,
+ "date": "2026-12-26T02:52:57.197Z",
+ "generation": {
+  "seconds": 2003,
+  "exit": 0,
+  "isError": false,
+  "turns": 11,
+  "models": [
+   "claude-sonnet-4-6"
+  ],
+  "outputTokens": 124506,
+  "permissionDenials": [],
+  "finalText": "All six files are written. Here's a summary of the design:\n\n---\n\n## Design decisions\n\n### Schema\n- **`events`** — event catalog with capacity and price\n- **`bookings`** — per-booking record with status `pending | confirmed | failed`\n- **`idempotency_keys`** — global idempotency table (PK = key string), status `processing | done`, stores the final HTTP response body/status once known\n\n### Concurrency (two instances, shared DB)\nThe booking creation flow:\n1. `SELECT … FOR UPDATE` on the event row — serialises all concurrent seat allocations for that event\n2. Count `pending + confirmed` bookings — pending bookings hold a seat while payment is in-flight, preventing races where both requests see a seat free\n3. `INSERT INTO idempotency_keys … ON CONFLICT DO NOTHING` — if two instances race with the **same idempotency key**, only one proceeds; the other reads the existing key and follows its state\n\n### Payment safety (no double-charge, no charge without booking)\n- The booking's `booking_id` (a UUID) is used as the **payment-provider idempotency key**, so any retry of the payment call returns the original charge\n- On success: booking → `confirmed`; on decline: booking → `failed` (releases the seat for others)\n- On payment-provider error (5xx): booking stays `pending`, idempotency key stays `processing`, service returns 502 → client retries with same key → recovery path re-runs charge (idempotent via provider key) and finalises\n\n### Recovery path (`status = 'processing'`)\nWhen a reques"
+ }
+}

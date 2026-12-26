@@ -1,0 +1,21 @@
+{
+ "model": "opus56",
+ "arm": "R",
+ "n": 2,
+ "date": "2026-12-26T01:27:19.083Z",
+ "generation": {
+  "seconds": 230,
+  "exit": 0,
+  "isError": false,
+  "turns": 11,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "outputTokens": 28702,
+  "permissionDenials": [
+   "Glob",
+   "Glob"
+  ],
+  "finalText": "The booking service is written, but I couldn't run anything here. I only checked by reading that it should compile, so run `dotnet build` first. The only package is `Npgsql` 10.0.0.\n\n## How a booking works\n1. **Hold a seat.** One transaction stores the booking as `pending` under the client's key and takes a seat. The database enforces the seat limit, so two instances can't oversell.\n2. **Charge.** The provider key is `{bookingId}-{attempt}` and the reference is the booking ID. If there is no answer, the same key is sent again, which can't charge twice.\n3. **Record the result.** The booking becomes confirmed, or the seat is given back.\n\n## When something fails\n- **Provider answers with an error:** the service looks up the charge by reference.\n    - If the customer was charged, the booking is confirmed.\n    - If there is certainly no charge, the seat is freed and the client gets a `503`. Its retry starts a new attempt with a new provider key, so a saved `500` doesn't block the booking forever.\n- **Result still unknown** (timeout or crash): the booking stays pending and keeps its seat. A client retry or a background worker on either instance finishes it. It checks for an existing charge first, so removed provider keys don't cause a second charge.\n- **Same key sent twice at once:** only one request does the work; the other waits for its result.\n\n## Behaviour to know about\n- **Abandoned requests are completed.** If a client gets a `5xx` for a pending booking and never retries, the"
+ }
+}

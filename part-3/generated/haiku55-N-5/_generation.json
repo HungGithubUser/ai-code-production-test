@@ -1,0 +1,18 @@
+{
+ "model": "haiku55",
+ "arm": "N",
+ "n": 5,
+ "date": "2026-12-26T00:27:07.136Z",
+ "generation": {
+  "seconds": 304,
+  "exit": 0,
+  "isError": false,
+  "turns": 10,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "outputTokens": 78006,
+  "permissionDenials": [],
+  "finalText": "I wrote the service in the working directory (`<work folder>`). I could not run `dotnet build` in this session, so I checked the code by reading it. Please run `dotnet build` before relying on it.\n\n**Files**\n- `BookingService.csproj`: net10.0, references `Npgsql` 9.0.3.\n- `Program.cs`: the endpoints, configuration, and startup migration.\n- `Contracts.cs`: request and response bodies.\n- `Data/Database.cs`: the schema, created at startup under an advisory lock so two instances don't race.\n- `Data/EventRepository.cs`: create and get events.\n- `Payments/PaymentProvider.cs`: the HTTP client for charges and lookups.\n- `Bookings/BookingWorkflow.cs`: the reserve, charge, and record steps.\n- `Bookings/PaymentReconciler.cs`: a background job that resolves abandoned bookings.\n\n**How the rules are met**\n- **Capacity:** a booking takes a seat as `pending` before any charge. Each reservation locks the event row, so the count of pending plus confirmed seats cannot exceed capacity.\n- **No charge without a seat:** if the event is full, the key is stored as `sold_out` and the customer is never charged.\n- **Declined:** the booking becomes `declined` and the seat is freed.\n- **Exactly once:** the provider's `Idempotency-Key` is `<bookingId>-<attempt>` and `reference` is the bookingId. A retry with the same key reuses the same attempt key, so the provider returns the original charge.\n- **Unknown outcome:** a timeout "
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "model": "opus56",
+ "arm": "N",
+ "n": 5,
+ "date": "2026-12-26T01:30:15.082Z",
+ "generation": {
+  "seconds": 156,
+  "exit": 0,
+  "isError": false,
+  "turns": 10,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "outputTokens": 20171,
+  "permissionDenials": [
+   "Glob"
+  ],
+  "finalText": "The booking service is written, but I couldn't run anything here. `dotnet build` and runtime behaviour are both untested; I only checked the code by reading it. The only package is `Npgsql` 10.0.0.\n\n## How a booking works\n1. **Hold a seat.** One short transaction locks the event row, counts the pending and confirmed bookings, and stores the request under its `Idempotency-Key` as `pending` or `sold_out`. The lock is in PostgreSQL, so capacity holds across both instances.\n2. **Charge the customer.** This happens outside the transaction, with the booking ID as the provider's idempotency key. Repeating the charge for a booking therefore never takes money twice.\n3. **Record the result.** The booking becomes `confirmed`, or `declined`, which frees the seat.\n\n**If the payment outcome is unknown**, because of a timeout, a provider `5xx` or a crash, the booking stays `pending` and keeps its seat. The client gets a `503`, unless the instance itself died.\n\nA retry with the same key continues that booking, and so does a background worker if the client never returns. A 20-second lease per payment attempt keeps the two instances from charging for the same booking at once.\n\n## Behaviour to know about\n- **No refunds:** the service never calls the refund endpoint. The seat is held before charging, and unfinished bookings are completed rather than cancelled. A client that gave up after a `503` can therefore still end up with a paid, confirmed booking.\n- **Held seats count as taken:** the last "
+ }
+}

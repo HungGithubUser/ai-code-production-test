@@ -1,0 +1,18 @@
+{
+ "model": "haiku55",
+ "arm": "R",
+ "n": 1,
+ "date": "2026-12-26T00:16:52.141Z",
+ "generation": {
+  "seconds": 234,
+  "exit": 0,
+  "isError": false,
+  "turns": 8,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "outputTokens": 60397,
+  "permissionDenials": [],
+  "finalText": "I wrote the service in six files, but I could not compile it. This session has no shell, so `dotnet build` has not run. I checked the code by reading it for compile errors. Please run `dotnet build` before relying on it.\n\nFiles, in `<work folder>\\`:\n- `BookingService.csproj`: net10.0 web project, Npgsql 9.0.3.\n- `Program.cs`: the four endpoints and startup.\n- `Contracts.cs`: request and response records.\n- `Database.cs`: schema creation at startup, under an advisory lock so two instances can start together.\n- `PaymentClient.cs`: provider calls and outcome classification.\n- `BookingWorkflow.cs`: seat claim, payment, and retry logic.\n\n**How the rules are met**\n- **Capacity:** A booking first locks the event row (`SELECT … FOR UPDATE`) and counts `pending` and `confirmed` rows. If the count is at capacity, it stores a `sold_out` row and returns 409. Otherwise it inserts a `pending` row that holds the seat. Because the lock is in the database, the two instances share one count. Confirmed bookings can never exceed capacity.\n- **Charge once:** The provider key is `{bookingId}-{attempt}` and the reference is `bookingId`. Retries with the same key get the provider's saved answer and do not charge again.\n- **Declined:** A 402 marks the row `payment_declined`, which frees the seat. Replays of that key return 402.\n- **Provider 500:** The provider saves 500s, so retrying the same key would repeat the 500 forever. Before the next attempt uses a new key, the service checks `G"
+ }
+}

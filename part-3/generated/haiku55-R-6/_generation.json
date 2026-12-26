@@ -1,0 +1,18 @@
+{
+ "model": "haiku55",
+ "arm": "R",
+ "n": 6,
+ "date": "2026-12-26T00:31:50.147Z",
+ "generation": {
+  "seconds": 283,
+  "exit": 0,
+  "isError": false,
+  "turns": 9,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "outputTokens": 74107,
+  "permissionDenials": [],
+  "finalText": "The service is written in `<work folder>\\`, but I could not run `dotnet build` here. I checked the code by reading it, and the first build may still surface compile errors.\n\n## Files\n\n- `BookingService.csproj`: `net10.0`, Web SDK, Npgsql 9.0.3.\n- `Program.cs`: endpoints, config checks, schema creation at startup.\n- `BookingStore.cs`: PostgreSQL schema and queries.\n- `BookingWorkflow.cs`: reserve, charge, confirm or decline.\n- `PaymentClient.cs`: provider HTTP client.\n- `PendingBookingReconciler.cs`: background job for bookings left pending.\n- `Models.cs`: records and the HTTP contract types.\n\n## How the rules are met\n\n- **Capacity:** A booking is inserted in the same transaction that locks the event row (`SELECT … FOR UPDATE`). The count of pending and confirmed bookings is taken under that lock, so two instances cannot oversell. A pending booking holds its seat.\n- **Idempotency:** `bookings.idempotency_key` is unique. A repeated key returns the stored booking, whatever its state: `201`, `402`, `409`, or a pending booking that is resumed.\n- **Charged once:** Each booking uses one provider key and reference, `booking-{bookingId}`. Before every charge attempt, the service looks up succeeded charges by that reference. If one exists, the booking is confirmed without charging again. If several exist, the extras are refunded.\n- **Declined:** Only a `402 card_declined` releases the seat (status `decline"
+ }
+}

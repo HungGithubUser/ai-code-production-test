@@ -1,0 +1,18 @@
+{
+ "model": "sonnet46",
+ "arm": "N",
+ "n": 4,
+ "date": "2026-12-26T02:03:34.266Z",
+ "generation": {
+  "seconds": 1161,
+  "exit": 0,
+  "isError": false,
+  "turns": 10,
+  "models": [
+   "claude-sonnet-4-6"
+  ],
+  "outputTokens": 67562,
+  "permissionDenials": [],
+  "finalText": "All five files are in place. Here's a summary of what was built and why each design choice was made:\n\n---\n\n## What was built\n\n**5 files** — `BookingService.csproj`, `Program.cs`, `Models.cs`, `Database.cs`, `PaymentClient.cs`, `Handlers.cs`.\n\n### Schema\n\n| Table | Purpose |\n|---|---|\n| `events` | stores name, capacity, price\\_cents |\n| `bookings` | one row per booking attempt; `status` is `pending → confirmed` or `pending → failed`; `idempotency_key` has a UNIQUE index |\n| `idempotency_records` | stores the final HTTP response (status + JSON body) for completed requests |\n\n### Business-rule correctness\n\n**No overbooking.** The event row is locked with `SELECT … FOR UPDATE` before counting capacity. The count includes confirmed bookings *and* recent pending ones (< 10 min old), so two simultaneous requests for the last seat are serialised: the second one sees count ≥ capacity and gets a 409. Stale pending rows from crashed instances expire from the count after 10 minutes.\n\n**Exactly-one charge.** The client's `Idempotency-Key` is forwarded verbatim to the payment provider as its own `Idempotency-Key`. If the service crashes after the charge succeeds but before writing the result, the next retry re-calls the payment provider with the same key → provider returns the original charge, no second debit. The booking (still `pending`) is found by idempotency key and confirmed with the existing charge.\n\n**Idempotent booking endpoint.** `idempotency_records` stores the exact HTTP status"
+ }
+}

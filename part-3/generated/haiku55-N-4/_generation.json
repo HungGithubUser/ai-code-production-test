@@ -1,0 +1,18 @@
+{
+ "model": "haiku55",
+ "arm": "N",
+ "n": 4,
+ "date": "2026-12-26T00:26:36.002Z",
+ "generation": {
+  "seconds": 373,
+  "exit": 0,
+  "isError": false,
+  "turns": 11,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "outputTokens": 95772,
+  "permissionDenials": [],
+  "finalText": "I wrote the service in `<work folder>`. **I could not run `dotnet build`** because this session has no shell. I checked the code by reading it for compile errors, but it has not been compiled. Run `dotnet build` first.\n\n## Files\n\n- `BookingService.csproj`: net10.0 web project, Npgsql 9.0.4. I used 9.x rather than 10.x because I could not confirm the 10.x package from here.\n- `Program.cs`: the three endpoints, config checks, schema init at startup. No `UseUrls`, so `ASPNETCORE_URLS` sets the listen address.\n- `Contracts.cs`: request bodies.\n- `Db.cs`: schema, created under a Postgres advisory lock so both instances can start together.\n- `Sql.cs`: parameterised Npgsql helpers.\n- `BookingFlow.cs`: reserve, charge, confirm.\n- `PaymentProviderClient.cs`: the provider HTTP client.\n- `PaymentReconciler.cs`: background job that settles stuck bookings.\n- `appsettings.json`: the two keys, left blank. The service refuses to start if they are empty.\n\n## How the rules are met\n\n- **Capacity:** a booking takes a `pending` hold inside a transaction that locks the event row. Pending and confirmed rows together never exceed capacity. Only a pending hold can become confirmed, so the confirmed count can't go over either.\n- **Charged once:** the provider `Idempotency-Key` and `reference` are both the booking id. A retry of the same booking gets the same provider charge back.\n- **Declined:** the row becomes `declined`"
+ }
+}

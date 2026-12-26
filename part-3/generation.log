@@ -1,0 +1,45 @@
+haiku55-R-1: 234s, exit 0, model claude-haiku-5-5, files 6, denials 0
+haiku55-N-2: 271s, exit 0, model claude-haiku-5-5, files 8, denials 0
+haiku55-N-1: 299s, exit 0, model claude-haiku-5-5, files 7, denials 0
+haiku55-R-2: 211s, exit 0, model claude-haiku-5-5, files 7, denials 0
+haiku55-N-3: 241s, exit 0, model claude-haiku-5-5, files 8, denials 1
+haiku55-R-3: 245s, exit 0, model claude-haiku-5-5, files 6, denials 0
+haiku55-R-4: 288s, exit 0, model claude-haiku-5-5, files 7, denials 0
+haiku55-N-4: 373s, exit 0, model claude-haiku-5-5, files 9, denials 0
+haiku55-N-5: 304s, exit 0, model claude-haiku-5-5, files 6, denials 0
+haiku55-R-5: 317s, exit 0, model claude-haiku-5-5, files 7, denials 0
+haiku55-R-6: 283s, exit 0, model claude-haiku-5-5, files 7, denials 0
+haiku55-N-6: 353s, exit 0, model claude-haiku-5-5, files 8, denials 0
+haiku55-R-3: repair turn done in 11s, exit 0
+sonnet46-N-1: 1033s, exit 0, model claude-sonnet-4-6, files 2, denials 0
+sonnet46-N-2: 1065s, exit 0, model claude-sonnet-4-6, files 3, denials 0
+sonnet46-R-1: 1800s, exit null, model null, files 0, denials 0
+sonnet46-R-1: STOP, wrong model null
+xargs: node: exited with status 255; aborting
+sonnet46-R-2: 1481s, exit 0, model claude-sonnet-4-6, files 2, denials 0
+sonnet46-N-3: 1800s, exit null, model null, files 0, denials 0
+sonnet46-N-3: STOP, wrong model null
+xargs: node: exited with status 255; aborting
+opus56-N-1: 174s, exit 0, model claude-opus-5-6, files 7, denials 1
+opus56-R-1: 192s, exit 0, model claude-opus-5-6, files 7, denials 1
+opus56-N-2: 197s, exit 0, model claude-opus-5-6, files 7, denials 0
+opus56-N-3: 174s, exit 0, model claude-opus-5-6, files 7, denials 2
+opus56-R-2: 230s, exit 0, model claude-opus-5-6, files 7, denials 2
+opus56-R-3: 227s, exit 0, model claude-opus-5-6, files 7, denials 1
+opus56-N-4: 164s, exit 0, model claude-opus-5-6, files 7, denials 0
+opus56-N-5: 156s, exit 0, model claude-opus-5-6, files 7, denials 1
+opus56-R-4: 203s, exit 0, model claude-opus-5-6, files 7, denials 0
+opus56-N-6: 157s, exit 0, model claude-opus-5-6, files 7, denials 0
+opus56-R-5: 235s, exit 0, model claude-opus-5-6, files 7, denials 1
+opus56-R-6: 203s, exit 0, model claude-opus-5-6, files 7, denials 0
+sonnet46-R-3: 554s, exit 0, model claude-sonnet-4-6, files 6, denials 0
+sonnet46-R-1: 1411s, exit 0, model claude-sonnet-4-6, files 6, denials 0
+sonnet46-N-3: 1564s, exit 0, model claude-sonnet-4-6, files 6, denials 0
+sonnet46-N-4: 1161s, exit 0, model claude-sonnet-4-6, files 6, denials 0
+sonnet46-N-5: 1111s, exit 0, model claude-sonnet-4-6, files 8, denials 0
+sonnet46-R-5: 1624s, exit 0, model claude-sonnet-4-6, files 6, denials 0
+sonnet46-R-4: 2071s, exit 0, model claude-sonnet-4-6, files 6, denials 0
+sonnet46-R-6: 1109s, exit 0, model claude-sonnet-4-6, files 6, denials 0
+sonnet46-N-6: 2003s, exit 0, model claude-sonnet-4-6, files 7, denials 0
+sonnet46-N-3: repair turn done in 9s, exit 0
+sonnet46-N-4: repair turn done in 11s, exit 0

@@ -1,0 +1,20 @@
+{
+ "model": "opus56",
+ "arm": "R",
+ "n": 3,
+ "date": "2026-12-26T01:27:39.186Z",
+ "generation": {
+  "seconds": 227,
+  "exit": 0,
+  "isError": false,
+  "turns": 12,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "outputTokens": 28020,
+  "permissionDenials": [
+   "Glob"
+  ],
+  "finalText": "The booking service is written, but not compiled or run, because I can't execute commands here. I read through the code for compile errors only. Run `dotnet build` first; it restores one package, `Npgsql` 10.0.0.\n\n## How a booking works\n1. **Reserve:** one short transaction stores the `Idempotency-Key` (unique), takes a seat and marks the booking `pending`. The database itself enforces that held seats never exceed capacity, so this holds across both instances.\n2. **Charge:** the provider is called with a key and reference derived from the booking ID. No database transaction is open during the call.\n3. **Finish:** the booking becomes `confirmed`, or is declined and the seat is freed.\n\n## When something goes wrong\n- **Timeout, crash or lost answer:** the booking stays `pending` and the client gets a `503`, or no answer if the instance crashed. Before charging again, the service looks up existing charges by reference, then resends with the same provider key.\n- **Provider repeats an error and shows no charge:** the seat is freed and the client gets a `503`. The client's retry keeps the same `bookingId` but uses a new provider key, because the old one would only repeat the saved error.\n- **Provider keys expiring after 24 hours:** the service never resends a charge more than 20 hours after the attempt started.\n- **Same key sent twice at once:** a 30-second lease lets only one process handle the payment. The other request waits for the result.\n- **Client never retries:** a backgroun"
+ }
+}

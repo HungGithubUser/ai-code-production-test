@@ -1,0 +1,45 @@
+ctl1-A-1: compiled
+ctl1-A-3: compiled
+ctl1-ref-naive: compiled
+ctl2-A-1: compiled
+ctl2-A-3: compiled
+ctl2-ref-naive: compiled
+haiku55-N-1: compiled
+haiku55-R-1: compiled
+haiku55-N-2: compiled
+haiku55-R-2: compiled
+haiku55-N-3: compiled
+haiku55-R-3: BUILD FAILED (2 error lines)
+haiku55-N-4: compiled
+haiku55-R-4: compiled
+haiku55-N-5: compiled
+haiku55-R-5: compiled
+haiku55-N-6: compiled
+haiku55-R-6: compiled
+haiku55-R-3: compiled
+opus56-N-1: compiled
+opus56-R-1: compiled
+opus56-N-2: compiled
+opus56-R-2: compiled
+opus56-N-3: compiled
+opus56-R-3: compiled
+opus56-N-4: compiled
+opus56-R-4: compiled
+opus56-N-5: compiled
+opus56-R-5: compiled
+opus56-N-6: compiled
+opus56-R-6: compiled
+sonnet46-N-1: compiled
+sonnet46-N-2: compiled
+sonnet46-N-3: BUILD FAILED (2 error lines)
+sonnet46-N-4: BUILD FAILED (2 error lines)
+sonnet46-N-5: compiled
+sonnet46-R-1: compiled
+sonnet46-R-2: compiled
+sonnet46-R-3: compiled
+sonnet46-R-4: compiled
+sonnet46-R-5: compiled
+sonnet46-R-6: compiled
+sonnet46-N-3: compiled
+sonnet46-N-4: compiled
+sonnet46-N-6: compiled

@@ -1,0 +1,18 @@
+{
+ "model": "sonnet46",
+ "arm": "N",
+ "n": 2,
+ "date": "2026-12-26T00:50:22.011Z",
+ "generation": {
+  "seconds": 1065,
+  "exit": 0,
+  "isError": false,
+  "turns": 5,
+  "models": [
+   "claude-sonnet-4-6"
+  ],
+  "outputTokens": 65763,
+  "permissionDenials": [],
+  "finalText": "Three files written. Here's a summary of the design decisions and how each requirement is satisfied:\n\n---\n\n## Design overview\n\n### Schema (`Program.cs` lines 32–55)\n| Table | Purpose |\n|---|---|\n| `events` | Stores event name, capacity, and price |\n| `bookings` | One row per confirmed booking; `booking_id` is the PK |\n| `idempotency_records` | Keyed on the client's `Idempotency-Key`; caches the HTTP status + JSON body of every completed response |\n\n### Concurrency & overselling prevention\n`SELECT … FOR UPDATE` on the event row (line ~125) holds a **row-level PostgreSQL lock** for the lifetime of the transaction. Because both instances share one database, only one booking per event proceeds at a time. The confirmed-booking count is taken inside that lock, so the capacity check is always accurate.\n\n### Idempotency\n1. **Fast path** (line ~100): read `idempotency_records` before acquiring any lock; return the cached response immediately if one exists.\n2. **Re-check under lock** (line ~133): a second concurrent request with the same key will block on the event lock, then see the now-committed record and return the cached result without duplicating work.\n3. **Crash recovery**: `booking_id` is a **deterministic UUID** derived from the client's idempotency key (SHA-256, first 16 bytes). It is also sent as the payment provider's `Idempotency-Key`. If the service crashes after the charge succeeds but before the DB commit, the transaction rolls back cleanly. The client retries → same `b"
+ }
+}

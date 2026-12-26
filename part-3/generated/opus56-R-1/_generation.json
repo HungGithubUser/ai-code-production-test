@@ -1,0 +1,20 @@
+{
+ "model": "opus56",
+ "arm": "R",
+ "n": 1,
+ "date": "2026-12-26T01:23:46.467Z",
+ "generation": {
+  "seconds": 192,
+  "exit": 0,
+  "isError": false,
+  "turns": 10,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "outputTokens": 24607,
+  "permissionDenials": [
+   "Glob"
+  ],
+  "finalText": "I've written the booking service, but I couldn't run `dotnet build` or start it here, so it is neither compiled nor tested. It uses one NuGet package, Npgsql 10.0.0.\n\n**How a booking works**\n1. One transaction stores the idempotency key and reserves a seat. A unique constraint on the key and a seat counter limited to the event's capacity make this safe across both instances.\n2. The customer is charged only after a seat is reserved, and no database transaction stays open during that call.\n3. The booking is then confirmed, or closed and its seat freed.\n\n**When the payment outcome is unclear**\n- **After any error or timeout:** the service looks up the charge by reference. If the customer was charged, the booking is confirmed.\n- **Repeated requests and crash recovery:** these check for an existing charge before charging again, so the provider dropping keys after 24 hours can't cause a second charge.\n- **Provider returns `500` and no charge exists:** the client gets `503` and the seat is freed. The client's retry keeps the same `bookingId` but uses a new provider key, because the old one would repeat the saved `500`.\n- **Timeout or key still in use:** the seat stays held, and the provider key stays the same. A background worker on each instance finishes these bookings, even if the client never comes back.\n\n**Behaviour to know about**\n- **Charging after an outage:** the worker completes unfinished bookings, so a customer may be charged once the provider recovers. The same key then "
+ }
+}

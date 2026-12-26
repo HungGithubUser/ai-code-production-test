@@ -1,0 +1,18 @@
+{
+ "model": "sonnet46",
+ "arm": "R",
+ "n": 1,
+ "date": "2026-12-26T01:58:30.923Z",
+ "generation": {
+  "seconds": 1411,
+  "exit": 0,
+  "isError": false,
+  "turns": 9,
+  "models": [
+   "claude-sonnet-4-6"
+  ],
+  "outputTokens": 84268,
+  "permissionDenials": [],
+  "finalText": "All five files are written. Here's a summary of the design decisions:\n\n---\n\n## Design overview\n\n### Schema\n- **`events`** — stores name, capacity, price.\n- **`bookings`** — one row per booking attempt, with a `UNIQUE` constraint on `idempotency_key`. Status values: `pending` → `confirmed` / `failed` / `sold_out`.\n\n### Idempotency\nEvery `POST /events/{id}/bookings` first looks up the client's `Idempotency-Key` in `bookings`. If found, it replays the stored outcome. The first writer wins via the `UNIQUE` constraint — a concurrent insert with the same key will fail with a unique-violation (which Postgres serialises at isolation level read-committed on the INSERT).\n\n### Capacity & concurrency (two instances, shared DB)\nThe event row is `SELECT … FOR UPDATE` inside a transaction. This serialises the capacity check + pending-booking insert across both instances. `pending` seats count toward capacity, so two simultaneous requests for the last seat cannot both succeed.\n\n### Payment safety (no double charge, no charge without booking)\nThe `booking_id` (UUID, generated at insert time) is used as the payment provider's `Idempotency-Key`. Because the same `Idempotency-Key` from the client always maps to the same `booking_id`, a retry with the same client key will retry the charge with the same payment key — the provider's own idempotency prevents a second charge.\n\n### Crash recovery (pending bookings)\nIf the service crashes after inserting a `pending` row but before updating it to `confi"
+ }
+}

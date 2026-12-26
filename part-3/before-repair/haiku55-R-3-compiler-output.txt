@@ -1,0 +1,1 @@
+src/Bookings/BookingCoordinator.cs(227,1): error CS8999: Line does not start with the same whitespace as the closing line of the raw string literal. [src/BookingService.csproj]

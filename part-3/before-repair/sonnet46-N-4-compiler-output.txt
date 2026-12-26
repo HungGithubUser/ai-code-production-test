@@ -1,0 +1,1 @@
+src/Handlers.cs(90,27): error CS0718: 'Handlers': static types cannot be used as type arguments [src/BookingService.csproj]

@@ -1,0 +1,18 @@
+{
+ "model": "sonnet46",
+ "arm": "N",
+ "n": 1,
+ "date": "2026-12-26T00:49:49.526Z",
+ "generation": {
+  "seconds": 1033,
+  "exit": 0,
+  "isError": false,
+  "turns": 4,
+  "models": [
+   "claude-sonnet-4-6"
+  ],
+  "outputTokens": 66255,
+  "permissionDenials": [],
+  "finalText": "Both files are written. Here's a summary of the design and how every requirement is satisfied:\n\n---\n\n## Schema\n\n| Table | Purpose |\n|---|---|\n| `events` | Stores events; `seats_booked` is the confirmed count |\n| `booking_requests` | One row per idempotency key; holds the lifecycle state |\n\n`booking_requests.status` values: `pending` → `confirmed` or `payment_declined` or `sold_out`.\n\n---\n\n## Concurrency (two instances, one DB)\n\n**Seat reservation** uses an atomic `UPDATE … WHERE seats_booked < capacity`. Only one winner gets `rowcount = 1`; all others see 0 and return 409.\n\n**Idempotency key ownership** uses `INSERT … ON CONFLICT DO NOTHING`. PostgreSQL's row lock on the unique constraint serialises simultaneous requests with the same key: the loser blocks until the winner commits, then reads the committed result. No second booking or second charge is ever created.\n\n---\n\n## Payment correctness\n\n| Scenario | Handling |\n|---|---|\n| Normal success | Seat reserved → charge → `confirmed` |\n| Payment declined | `payment_declined` + `seats_booked - 1` in one transaction (no seat leak even on crash) |\n| Crash before payment is called | Retry finds `pending`; re-calls provider with same idempotency key (provider deduplicates) |\n| Crash after charge but before DB update | Same retry path; provider returns idempotent result; booking is confirmed |\n| Payment provider 5xx | Returns 502 to caller; booking stays `pending` for the next retry |\n\nThe same idempotency key is forwarded to the pa"
+ }
+}

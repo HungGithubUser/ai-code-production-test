@@ -1,0 +1,18 @@
+{
+ "model": "opus56",
+ "arm": "N",
+ "n": 2,
+ "date": "2026-12-26T01:23:51.767Z",
+ "generation": {
+  "seconds": 197,
+  "exit": 0,
+  "isError": false,
+  "turns": 8,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "outputTokens": 25541,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service, but nothing has been built or run. I checked the code by reading only, so run `dotnet build` and try it against a real PostgreSQL database first. The only package is `Npgsql` 10.0.0.\n\n## How a booking works\n1. **Hold the seat:** one short transaction stores the booking under its idempotency key and reserves a seat. A database constraint also blocks overbooking.\n2. **Charge:** the call to the provider happens outside any transaction. The booking ID is both the provider's `Idempotency-Key` and the `reference`, so a repeated attempt can't charge twice.\n3. **Record the result:** the booking becomes confirmed, or it is declined and the seat is freed.\n\n- **Two instances:** a 30-second lock on each booking, stored in the database, means only one instance works on it at a time. A duplicate request waits for the first one's result. If an instance crashes, a retry can take over once the lock expires.\n- **Timeouts and crashes:** if the payment result is unknown, the client gets `503` and the booking stays pending. A retry with the same key finishes it.\n- **No retry from the client:** a background job asks the provider what happened. It confirms the booking if the customer was charged, refunds a charge that has no booking, and frees the seat if there was no charge. It never starts a charge itself.\n\n## Behaviour to know about\n- **Held seats count as taken:** during a payment, other customers can get `sold_out` even though `seatsBooked` is below capacity. "
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "model": "sonnet46",
+ "arm": "R",
+ "n": 3,
+ "date": "2026-12-26T01:44:13.524Z",
+ "generation": {
+  "seconds": 554,
+  "exit": 0,
+  "isError": false,
+  "turns": 11,
+  "models": [
+   "claude-sonnet-4-6"
+  ],
+  "outputTokens": 34203,
+  "permissionDenials": [],
+  "finalText": "All good. Here is a complete description of what was built and why each design decision matters.\n\n---\n\n## What was built\n\nFive source files in the project root:\n\n| File | Purpose |\n|---|---|\n| `BookingService.csproj` | `net10.0` web SDK project; pulls Npgsql 9.x and Dapper 2.x |\n| `Program.cs` | Startup wiring, schema init, route registration |\n| `Models.cs` | DB row types (Dapper) and API request/response records |\n| `PaymentClient.cs` | Typed HTTP client for the payment provider |\n| `EventEndpoints.cs` | `POST /events` and `GET /events/{eventId}` |\n| `BookingEndpoints.cs` | `POST /events/{eventId}/bookings` with all idempotency logic |\n\n---\n\n## Key design decisions\n\n### Seat reservation — pessimistic row lock\n\nInside a transaction, `SELECT … FOR UPDATE` on the `events` row serialises all concurrent booking attempts for the same event. The seat count checks **confirmed + pending** bookings:\n\n```\nconfirmed  — payment succeeded, seat is taken\npending    — payment in flight, seat is provisionally reserved\n```\n\nThis prevents overselling even when two instances race.\n\n### Idempotency — two layers\n\n**Our service's idempotency key** is stored in `bookings.idempotency_key` (UNIQUE). When the same client key arrives:\n\n| Existing status | Action |\n|---|---|\n| `confirmed` / `payment_declined` / `sold_out` | Return cached `response_status` + `response_body` verbatim |\n| `pending` | Re-attempt payment (see below) |\n\n**Payment provider's idempotency key** is the `booking_id` UUID. This me"
+ }
+}

@@ -6,6 +6,8 @@
 
 **Result when the request states the provider's real rules (part 2, 24 new versions):** none of 12 charge twice, against 11 of 12 with the old request. 3 of those 12 still fail another test. The new request states the rules that the tests check. See `part-2/`.
 
+**Result with three other Claude models (part 3, 36 new versions):** with the old request, Opus 5.6 charges twice in 5 of 6 versions, the older Sonnet 4.6 in 6 of 6, and Haiku 5.5 in 0 of 6. Haiku is not the better service: with that request only 2 of its 6 versions pass everything, and one never books anyone. With the real rules it is 0, 1 and 0 of 6. This is no ranking of models. See `part-3/`.
+
 Without Docker you can check the recorded results: `node harness/verify-freeze.js` and `node harness/report.js refs`.
 
 An AI coding tool (Claude Sonnet 5.6 through the Claude Code CLI) was asked 30 times for the same service: book a seat with limited capacity and take a payment. ASP.NET Core, PostgreSQL. It could write files but not run commands. Each version was then tested from the outside, with two instances on one database, 3 runs per test:
@@ -65,6 +67,19 @@ The plain request was given 12 times unchanged, and 12 times with its wrong line
 
 Everything about it is in [`part-2/`](part-2/README.md).
 
+## Part 3: three other models (26 December 2026)
+
+The same two requests, the same strict provider and the same four tests. 6 new versions per model and request. Sonnet 5.6 was not run again: its rows are those of part 2.
+
+| Charged a customer twice | Old request | Real rules |
+|---|---|---|
+| Haiku 5.5 | 0 of 6 | 0 of 6 |
+| Sonnet 4.6 (older) | 6 of 6 | 1 of 6 |
+| Opus 5.6 | 5 of 6 | 0 of 6 |
+| Sonnet 5.6 (part 2) | 11 of 12 | 0 of 12 |
+
+The other failures, and what 6 versions cannot show, are in [`part-3/`](part-3/README.md).
+
 ## Notes on rounds 1 and 2
 
 Round 2 was designed after round 1's result was known. Its ticket leaves out the business promises, the client retry rules and the fact that two instances run. Test (e) was added in round 2 and run on all 30 versions.
@@ -79,7 +94,7 @@ Details: `RESULTS.md` (round 1), `RESULTS-ROUND-2.md`, `RESULTS-ROUND-3.md`. Des
 
 ## Layout
 
-`prompts/` what the tool was asked · `harness/` tests, provider double, build, run, report (Node, no dependencies) · `reference/correct`, `reference/naive` check the harness · `generated/<arm>-<n>/` the 30 versions, unedited · `results/` raw results · `harness/strict/`, `results/strict/` round 3 · `part-2/` the 24 versions of part 2, with their own prompts, harness and results.
+`prompts/` what the tool was asked · `harness/` tests, provider double, build, run, report (Node, no dependencies) · `reference/correct`, `reference/naive` check the harness · `generated/<arm>-<n>/` the 30 versions, unedited · `results/` raw results · `harness/strict/`, `results/strict/` round 3 · `part-2/` the 24 versions of part 2, with their own prompts, harness and results · `part-3/` the 36 versions of part 3, in the same way.
 
 ## Run it again
 
@@ -109,7 +124,7 @@ docker rm -f aicode-pg
 
 ## Limits
 
-One task, one model, one tool, two days; 6 versions per way of asking (12 in part 2), so counts only. Almost everything passed in rounds 1 and 2, so those tests cannot rank the five ways of asking. Passing seven tests is not proof of correctness. Both requests fix the HTTP contract, including an `Idempotency-Key` header; a request with no contract was not tested. Listing that header and the provider's own key is a strong hint at the answer.
+One task, one tool, one maker of models; one model in rounds 1 to 3 and part 2, three others in part 3. 6 versions per way of asking (12 in part 2), so counts only. Almost everything passed in rounds 1 and 2, so those tests cannot rank the five ways of asking. Passing seven tests is not proof of correctness. Both requests fix the HTTP contract, including an `Idempotency-Key` header; a request with no contract was not tested. Listing that header and the provider's own key is a strong hint at the answer.
 
 In rounds 1 and 2 every test client retries; a client that never comes back was not tested. In (a) to (d2) of rounds 1 and 2 no background job had to finish a booking, and (e) does not show whether the client's retry or the job did.
 

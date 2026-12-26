@@ -1,0 +1,18 @@
+{
+ "model": "sonnet46",
+ "arm": "N",
+ "n": 3,
+ "date": "2026-12-26T02:01:03.435Z",
+ "generation": {
+  "seconds": 1564,
+  "exit": 0,
+  "isError": false,
+  "turns": 9,
+  "models": [
+   "claude-sonnet-4-6"
+  ],
+  "outputTokens": 93817,
+  "permissionDenials": [],
+  "finalText": "All six files are written. Here's a summary of the design decisions:\n\n---\n\n## Design overview\n\n### Database schema\n\n**`events`** — stores capacity and a `seats_booked` counter (integer, not a counted join) so the seat-claim UPDATE is a single atomic statement.\n\n**`bookings`** — one row per booking attempt, keyed by `idempotency_key` (UNIQUE constraint). The `charge_id` column is set before the seat claim so a crash between charge and seat-claim is recoverable on retry.\n\n### Booking flow (`POST /events/{eventId}/bookings`)\n\n1. **Validate** — 400 for missing header/customerId, 404 for bad/unknown eventId.\n2. **Idempotency guard** — `INSERT … ON CONFLICT DO NOTHING RETURNING booking_id`. Only one row is ever created per key; concurrent requests with the same key get the same row.\n3. **Terminal states** — if the booking is already `confirmed`/`sold_out`/`failed_payment`, return the cached result immediately.\n4. **Charge** (skipped if `charge_id` already set, enabling crash recovery). Uses `booking_id.ToString()` as the payment idempotency key so retries re-use the same charge.\n5. **Atomic seat claim** — `UPDATE events SET seats_booked = seats_booked + 1 WHERE … AND seats_booked < capacity`. Zero rows updated → sold out; refund, return 409.\n6. **Confirm booking** — inside the same transaction as the seat increment, `UPDATE bookings SET status = 'confirmed' WHERE … AND status = 'pending'`. If another concurrent retry beat us here, roll back our seat increment (no double-count) and "
+ }
+}

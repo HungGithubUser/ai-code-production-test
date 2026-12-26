@@ -1,0 +1,18 @@
+{
+ "model": "opus56",
+ "arm": "R",
+ "n": 6,
+ "date": "2026-12-26T01:34:05.502Z",
+ "generation": {
+  "seconds": 203,
+  "exit": 0,
+  "isError": false,
+  "turns": 9,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "outputTokens": 25059,
+  "permissionDenials": [],
+  "finalText": "I've written the booking service, but nothing has been compiled or run: I only checked the code by reading it. Run `dotnet build` first, then try it against a real PostgreSQL and a stub payment provider.\n\n## How a booking works\n1. **Reserve:** a short transaction locks the event row, counts the seats taken and saves a `pending` booking that holds a seat. The lock works across both instances, so an event can't be oversold.\n2. **Charge:** the provider is called with no database transaction open. The provider key is made from the booking ID and attempt number, and `reference` is the booking ID.\n3. **Settle:** the booking becomes `confirmed` or `declined`.\n\n## When the payment goes wrong\n- **Timeout, crash or gateway error:** the booking stays `pending` and keeps its seat. A client retry or the background worker looks up the charge by `reference`, and only then resends the same provider key.\n- **Provider returns `500`:** resending the same key would only repeat the saved error. The service looks up the charge and confirms the booking if there is one. If not, it frees the seat, and the client's retry starts a new attempt with a new key and the same `bookingId`.\n- **Provider keys expiring after 24 hours:** a key is never resent after 23 hours. The service then only looks up the charge, and either confirms the booking or frees the seat.\n- **Same key sent twice at once:** the second request waits up to about 25 seconds for the first one's result, then returns `503`.\n\n## Behaviour to "
+ }
+}

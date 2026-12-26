@@ -5,3 +5,4 @@ node_modules/
 *.log
 .build/
 !part-2/*.log
+!part-3/*.log

@@ -1,0 +1,18 @@
+{
+ "model": "haiku55",
+ "arm": "R",
+ "n": 5,
+ "date": "2026-12-26T00:31:36.001Z",
+ "generation": {
+  "seconds": 317,
+  "exit": 0,
+  "isError": false,
+  "turns": 11,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "outputTokens": 79048,
+  "permissionDenials": [],
+  "finalText": "The service is written in `<work folder>\\`, but I have not compiled it. This session cannot run commands, so I checked the code by reading it. Please run `dotnet build` first.\n\n**Files:** `BookingService.csproj` (net10.0, Npgsql 9.0.3), `Program.cs` (endpoints), `Contracts.cs`, `Schema.cs` (startup DDL), `BookingEngine.cs` (booking logic), `PaymentClient.cs` (provider HTTP calls), `BookingSweeper.cs` (background recovery).\n\n**How the business rules are met**\n\n- **No overselling across two instances:** each booking request takes a row lock on its event, counts pending and confirmed bookings, and inserts the new booking in the same transaction. A pending booking holds its seat, so a confirmed booking always fits.\n- **Charged once:** before every charge, the service asks the provider for a succeeded charge with `reference = bookingId`. It only sends a charge if there is none. The provider key is `{bookingId}-{attempt}`.\n- **Retries are safe:** the `Idempotency-Key` is unique in the database. A repeat request returns the stored outcome. A pending booking is driven by only one instance at a time, using a lease in the database.\n- **Declines leave no charge and no booking:** a `card_declined` marks the booking `declined` and frees the seat.\n- **Lost answers are recovered:** a timeout or `409 idempotency_key_in_use` leaves the booking pending. The sweeper (every 5 s) or the client's retry later checks th"
+ }
+}

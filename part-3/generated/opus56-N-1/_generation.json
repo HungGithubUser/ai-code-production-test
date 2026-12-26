@@ -1,0 +1,20 @@
+{
+ "model": "opus56",
+ "arm": "N",
+ "n": 1,
+ "date": "2026-12-26T01:23:28.625Z",
+ "generation": {
+  "seconds": 174,
+  "exit": 0,
+  "isError": false,
+  "turns": 15,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "outputTokens": 22821,
+  "permissionDenials": [
+   "Glob"
+  ],
+  "finalText": "The booking service is written, but not compiled or run, because I had no way to execute commands here. I checked the code by reading it only, so run `dotnet build` first. The only NuGet package is Npgsql 10.0.0.\n\n**How a booking works**\n1. **Hold a seat:** a short transaction locks the event row and counts the held and confirmed seats. It then records the booking as `pending` or `sold_out`, unique by `Idempotency-Key`. This keeps bookings within capacity across both instances.\n2. **Charge:** the provider is called outside any transaction, with the booking ID as its idempotency key. Repeating the call never takes money twice.\n3. **Record the outcome:** the booking becomes `confirmed` or `declined`, and a decline frees the seat.\n\n**When something fails**\n- **Unknown payment result:** after a timeout, provider error or crash, the booking stays `pending` and keeps its seat, and the client gets a `5xx`. A retry with the same key picks it up again.\n- **Client never retries:** a background worker on each instance finishes the booking, so nobody stays charged without one. The customer may therefore be charged and confirmed after the client has given up.\n- **Two requests with the same key:** only one works on the booking at a time. The other waits up to about 25 seconds for the result.\n\n**Behaviour to know about**\n- **Replayed results:** `409` and `402` are also replayed for a used key, even if a seat has since come free. The client needs a new key to try again.\n- **Keys are global:*"
+ }
+}

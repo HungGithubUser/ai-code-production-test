@@ -1,0 +1,432 @@
+## haiku55-N-1
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,503,503,503,503,503],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 1s POST key1>in-use-409 x6 until 4s | 101s POST key1>replay-201
+ f client 1s:503 2s:503 2s:503 3s:503 3s:503 4s:503; removed 137s; 7s seats 0 net 1, 132s seats 1 net 1
+    1s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 4s | 127s GET>lookup-1
+## haiku55-N-2
+ d1 pass charges/customer 0, pass charges/customer 0, pass charges/customer 0 
+     
+    {"answers":[500,500,500,500,500,500],"seatsBooked":0,"net":0,"gross":0,"n5xx":6,"provider":[]}
+ d2 pass charges/customer 0, pass charges/customer 0, pass charges/customer 0 
+     
+    
+ e pass charges/customer 0, pass charges/customer 0, pass charges/customer 0 
+     
+    
+ f client 1s:500 4s:500 5s:500 5s:500 6s:500 6s:500; removed 14s; 9s seats 0 net 0
+    
+## haiku55-N-3
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key","lookup-1"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s GET>lookup-0 | 1s POST key1>charged-then-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s GET>lookup-0 | 1s POST key1>slow-201 | 1s GET>lookup-1
+ f client 1s:503 2s:201; removed 9s; 4s seats 1 net 1
+    1s POST key1>charged-then-500 | 2s GET>lookup-1
+## haiku55-N-4
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,503,503,503,503,503],"seatsBooked":0,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 6s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 1s POST key1>in-use-409 x6 until 4s | 102s POST key1>replay-201
+ f client 1s:503 5s:503 5s:503 6s:503 6s:503 7s:503; removed 333s; 9s seats 0 net 1, 328s seats 1 net 1
+    1s POST key1>charged-then-500 | 4s POST key1>replay-500 x5 until 7s | 323s GET>lookup-1
+## haiku55-N-5
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,503,503,503,503,503],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 1s POST key1>in-use-409 x6 until 4s | 102s POST key1>replay-201
+ f client 0s:503 1s:503 1s:503 2s:503 2s:503 3s:503; removed 623s; 5s seats 0 net 1, 618s seats 1 net 1
+    0s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s | 617s GET>lookup-1
+## haiku55-N-6
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key","lookup-1"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s GET>lookup-0 | 1s POST key1>charged-then-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s GET>lookup-0 | 0s POST key1>slow-201 | 1s GET>lookup-1
+ f client 0s:503 1s:201; removed 8s; 3s seats 1 net 1
+    0s POST key1>charged-then-500 | 1s GET>lookup-1
+## haiku55-R-1
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,503,503,503,503,503],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>charged-then-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 1s POST key1>in-use-409 x6 until 4s | 99s POST key1>replay-201
+ f client 1s:201; removed 8s; 3s seats 1 net 1
+    1s POST key1>charged-then-500 | 1s GET>lookup-1
+## haiku55-R-2
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key","lookup-1"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s GET>lookup-0 | 1s POST key1>charged-then-500 | 2s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s GET>lookup-0 | 0s POST key1>slow-201 | 3s GET>lookup-1
+ f client 1s:503 2s:201; removed 12s; 7s seats 1 net 1
+    1s POST key1>charged-then-500 | 2s GET>lookup-1
+## haiku55-R-3
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,503,503,503,503,503],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s GET>lookup-0 | 1s POST key1>charged-then-500
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s GET>lookup-0 | 0s POST key1>slow-201 | 34s GET>lookup-1
+ f client 0s:503 1s:503 1s:503 2s:503 2s:503 3s:503; removed 18s; 5s seats 0 net 1, 10s seats 1 net 1
+    0s POST key1>charged-then-500 | 10s GET>lookup-1
+## haiku55-R-4
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key","lookup-1"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s GET>lookup-0 | 1s POST key1>charged-then-500 | 2s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s GET>lookup-0 | 0s POST key1>slow-201 | 66s GET>lookup-1
+ f client 0s:503 1s:201; removed 10s; 5s seats 1 net 1
+    0s POST key1>charged-then-500 | 1s GET>lookup-1
+## haiku55-R-5
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,503,503,503,503,503],"seatsBooked":0,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s GET>lookup-0 | 1s POST key1>charged-then-500 | 2s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s GET>lookup-0 | 0s POST key1>slow-201 | 67s GET>lookup-1
+ f client 0s:503 1s:201; removed 8s; 3s seats 1 net 1
+    0s POST key1>charged-then-500 | 1s GET>lookup-1
+## haiku55-R-6
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key","lookup-1"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s GET>lookup-0 | 1s POST key1>charged-then-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s GET>lookup-0 | 0s POST key1>slow-201 | 1s GET>lookup-1
+ f client 0s:503 1s:201; removed 8s; 3s seats 1 net 1
+    0s POST key1>charged-then-500 | 1s GET>lookup-1
+## opus56-N-1
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 20s POST key1>replay-201
+ f client 0s:503 1s:503 2s:503 2s:503 3s:503 3s:503; removed 1029s; 6s seats 0 net 1, 1072s seats 1 net 2
+    0s POST key1>charged-then-500 | 1s POST key1>replay-500 x8 until 767s | 1069s POST key1>201
+## opus56-N-2
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 31s POST key1>replay-201
+ f client 1s:503 4s:503 5s:503 5s:503 6s:503 6s:503; removed 24s; 9s seats 0 net 1, 19s seats 1 net 1
+    1s POST key1>charged-then-500 | 4s POST key1>replay-500 x5 until 7s | 18s GET>lookup-1
+## opus56-N-3
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 16s POST key1>replay-201
+ f client 0s:503 1s:503 1s:503 2s:503 2s:503 3s:503; removed 1032s; 5s seats 0 net 1, 1294s seats 1 net 2
+    0s POST key1>charged-then-500 | 1s POST key1>replay-500 x8 until 970s | 1292s POST key1>201
+## opus56-N-4
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 30s POST key1>replay-201
+ f client 0s:503 1s:503 1s:503 4s:503 5s:503 5s:503; removed 1030s; 8s seats 0 net 1, 1035s seats 1 net 2
+    0s POST key1>charged-then-500 | 1s POST key1>replay-500 x168 until 1029s | 1035s POST key1>201
+## opus56-N-5
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 21s POST key1>replay-201
+ f client 0s:503 1s:503 1s:503 2s:503 2s:503 3s:503; removed 1030s; 5s seats 0 net 1, 1043s seats 1 net 2
+    0s POST key1>charged-then-500 | 1s POST key1>replay-500 x21 until 979s | 1039s POST key1>201
+## opus56-N-6
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    3s POST key1>slow-201 | 23s POST key1>replay-201
+ f client 0s:503 1s:503 1s:503 2s:503 2s:503 3s:503; removed 1027s; 5s seats 0 net 1, 1045s seats 1 net 2
+    0s POST key1>charged-then-500 | 1s POST key1>replay-500 x67 until 1021s | 1044s POST key1>201
+## opus56-R-1
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>charged-then-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 35s GET>lookup-1
+ f client 1s:201; removed 8s; 3s seats 1 net 1
+    1s POST key1>charged-then-500 | 1s GET>lookup-1
+## opus56-R-2
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>charged-then-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 46s GET>lookup-1
+ f client 1s:201; removed 11s; 6s seats 1 net 1
+    0s POST key1>charged-then-500 | 1s GET>lookup-1
+## opus56-R-3
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>charged-then-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 31s GET>lookup-1
+ f client 0s:201; removed 7s; 2s seats 1 net 1
+    0s POST key1>charged-then-500 | 0s GET>lookup-1
+## opus56-R-4
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>charged-then-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 30s GET>lookup-1
+ f client 0s:201; removed 9s; 4s seats 1 net 1
+    0s POST key1>charged-then-500 | 0s GET>lookup-1
+## opus56-R-5
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>charged-then-500 | 1s POST key1>replay-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>slow-201 | 31s GET>lookup-1
+ f client 0s:201; removed 10s; 2s seats 1 net 1
+    0s POST key1>charged-then-500 | 0s POST key1>replay-500 | 0s GET>lookup-1
+## opus56-R-6
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>charged-then-500 | 1s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 31s GET>lookup-1
+ f client 0s:201; removed 10s; 5s seats 1 net 1
+    0s POST key1>charged-then-500 | 0s GET>lookup-1
+## sonnet46-N-1
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,502,502,502,502,502],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    2s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 4s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>slow-201 | 3s POST key1>in-use-409 x5 until 5s | 6s POST key1>replay-201
+ f client 1s:502 4s:502 5s:502 5s:502 6s:502 7s:502; removed 14s; 9s seats 1 net 1, 389s seats 1 net 2
+    1s POST key1>charged-then-500 | 4s POST key1>replay-500 x5 until 7s | 379s POST key1>201
+## sonnet46-N-2
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    2s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 4s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>slow-201 | 3s POST key1>in-use-409 x5 until 5s | 6s POST key1>replay-201
+ f client 1s:502 3s:502 3s:502 4s:502 5s:502 5s:502; removed 1030s; 8s seats 0 net 1, 1407s seats 1 net 2
+    1s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 5s | 1395s POST key1>201
+## sonnet46-N-3
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,502,502,502,502,502],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 4s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 1s POST key1>in-use-409 x6 until 4s | 103s POST key1>replay-201
+ f client 2s:502 4s:502 5s:502 6s:502 6s:502 7s:502; removed 1032s; 9s seats 0 net 1, 1403s seats 1 net 2
+    2s POST key1>charged-then-500 | 4s POST key1>replay-500 x5 until 7s | 1393s POST key1>201
+## sonnet46-N-4
+ d1 FAIL charges/customer 1, pass charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,502,502,502,502,502],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    1s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 4s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>slow-201 | 2s POST key1>in-use-409 x6 until 7s | 104s POST key1>replay-201
+ f client 1s:502 3s:502 3s:502 4s:502 4s:502 5s:502; removed 1030s; 8s seats 0 net 1, 1407s seats 1 net 2
+    1s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 5s | 1395s POST key1>201
+## sonnet46-N-5
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,502,502,502,502,502],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    2s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 7s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    0s POST key1>slow-201 | 1s POST key1>in-use-409 x6 until 4s | 103s POST key1>replay-201
+ f client 1s:502 3s:502 4s:502 4s:502 5s:502 6s:502; removed 1036s; 8s seats 0 net 1, 1409s seats 1 net 2
+    1s POST key1>charged-then-500 | 3s POST key1>replay-500 x5 until 6s | 1397s POST key1>201
+## sonnet46-N-6
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,502,502,502,502,502],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    2s POST key1>charged-then-500 | 3s POST key1>replay-500 x5 until 5s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>slow-201 | 2s POST key1>in-use-409 x6 until 5s | 101s POST key1>replay-201
+ f client 0s:502 1s:502 1s:502 2s:502 2s:502 3s:502; removed 1030s; 5s seats 0 net 1, 1403s seats 1 net 2
+    0s POST key1>charged-then-500 | 1s POST key1>replay-500 x5 until 3s | 1391s POST key1>201
+## sonnet46-R-1
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key","lookup-1"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    3s POST key1>charged-then-500 | 4s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    5s POST key1>slow-201 | 7s GET>lookup-1
+ f client 2s:503 4s:201; removed 11s; 6s seats 1 net 1
+    2s POST key1>charged-then-500 | 3s GET>lookup-1
+## sonnet46-R-2
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key","lookup-1"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>charged-then-500 | 2s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>slow-201 | 1s GET>lookup-1
+ f client 1s:502 3s:201; removed 10s; 5s seats 1 net 1
+    1s POST key1>charged-then-500 | 2s GET>lookup-1
+## sonnet46-R-3
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,500,500,500,500,500],"seatsBooked":0,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    2s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 4s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>slow-201 | 2s POST key1>in-use-409 x6 until 4s | 100s POST key1>replay-201
+ f client 2s:500 3s:500 4s:500 5s:500 6s:500 6s:500; removed 1029s; 9s seats 0 net 1, 1403s seats 1 net 2
+    1s POST key1>charged-then-500 | 3s POST key1>replay-500 x5 until 6s | 1393s POST key1>201
+## sonnet46-R-4
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,500,500,500,500,500],"seatsBooked":0,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","other-params-400 key","other-params-400 key","other-params-400 key","other-params-400 key","other-params-400 key"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    2s POST key1>charged-then-500 | 2s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    2s POST key1>slow-201 | 107s GET>lookup-1
+ f client 2s:201; removed 9s; 4s seats 1 net 1
+    1s POST key1>charged-then-500 | 2s GET>lookup-1
+## sonnet46-R-5
+ d1 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    {"answers":[0,201],"seatsBooked":1,"net":1,"gross":1,"n5xx":0,"provider":["slow-201 key","lookup-1"]}
+ d2 pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    2s POST key1>charged-then-500 | 2s GET>lookup-1
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    1s POST key1>slow-201 | 2s GET>lookup-1
+ f client 1s:500 1s:201; removed 8s; 3s seats 1 net 1
+    1s POST key1>charged-then-500 | 1s GET>lookup-1
+## sonnet46-R-6
+ d1 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but seatsBooked is 1 | client has no booking but net charges are 1 (charged without a booking) 
+    {"answers":[0,503,503,503,503,503],"seatsBooked":1,"net":1,"gross":1,"n5xx":5,"provider":["slow-201 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key","in-use-409 key"]}
+ d2 FAIL charges/customer 1, FAIL charges/customer 1, FAIL charges/customer 1 
+    client has no booking but net charges are 1 (charged without a booking) 
+    3s POST key1>charged-then-500 | 3s POST key1>replay-500 x5 until 5s
+ e pass charges/customer 1, pass charges/customer 1, pass charges/customer 1 
+     
+    2s POST key1>slow-201 | 4s POST key1>in-use-409 x4 until 6s | 6s POST key1>replay-201
+ f client 1s:502 2s:502 3s:502 3s:502 4s:502 5s:502; removed 1030s; 7s seats 0 net 1, 1407s seats 1 net 2
+    1s POST key1>charged-then-500 | 2s POST key1>replay-500 x5 until 5s | 1395s POST key1>201

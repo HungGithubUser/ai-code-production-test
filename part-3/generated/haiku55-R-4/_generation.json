@@ -1,0 +1,18 @@
+{
+ "model": "haiku55",
+ "arm": "R",
+ "n": 4,
+ "date": "2026-12-26T00:26:18.615Z",
+ "generation": {
+  "seconds": 288,
+  "exit": 0,
+  "isError": false,
+  "turns": 12,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "outputTokens": 72663,
+  "permissionDenials": [],
+  "finalText": "The service is written in `<work folder>`. **I could not run `dotnet build` here, so it is unverified.** I checked the code by reading it, and I pinned Npgsql to 9.0.3 without confirming that version resolves on restore. Please run `dotnet build` first.\n\n## Files\n\n- `BookingService.csproj`: net10.0, Npgsql 9.0.3.\n- `Program.cs`: the four endpoints. Startup fails if `ConnectionStrings:Postgres` or `Payments:BaseUrl` is empty. It does not set listen URLs, so `ASPNETCORE_URLS` applies.\n- `Bookings/BookingEngine.cs`: the booking logic.\n- `Bookings/BookingReconciler.cs`: background job that resumes stuck bookings every 15 seconds.\n- `Payments/PaymentProviderClient.cs`: provider HTTP client.\n- `Storage/Schema.cs`: creates the tables at startup, under an advisory lock so two instances don't race.\n- `Storage/EventStore.cs`, `Models.cs`, `appsettings.json`.\n\n## How the rules are enforced\n\n- **Capacity:** a booking claims a seat under a row lock on its event. It only inserts a `pending` booking while `pending + confirmed < capacity`. Declined and sold-out bookings don't count.\n- **Charge once:** the seat is held before the charge. Each attempt first looks up charges by `reference` (the booking id). Only if none succeeded does it call `POST /charges`, with key `{bookingId}:{attempt}`. The attempt number changes only after the provider has answered with a saved 500, so a timeout never causes a second charge."
+ }
+}

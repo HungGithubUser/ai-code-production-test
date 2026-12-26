@@ -1,0 +1,20 @@
+{
+ "model": "haiku55",
+ "arm": "N",
+ "n": 3,
+ "date": "2026-12-26T00:21:30.378Z",
+ "generation": {
+  "seconds": 241,
+  "exit": 0,
+  "isError": false,
+  "turns": 14,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "outputTokens": 62279,
+  "permissionDenials": [
+   "Glob"
+  ],
+  "finalText": "The booking service is written in `<work folder>`. I could not run `dotnet build` in this session, so it is unverified. I checked the code by reading it, and the first build may still surface a compile error.\n\n**Files**\n- `BookingService.csproj`: net10.0, references `Npgsql` 9.0.3.\n- `Program.cs`: the three HTTP endpoints plus startup. Reads `ConnectionStrings:Postgres` and `Payments:BaseUrl`, and fails fast if either is missing.\n- `Schema.cs`: creates the tables and indexes at startup, under an advisory lock so two instances starting together do not race.\n- `Repository.cs`: all SQL, including the seat-claim transaction.\n- `BookingWorkflow.cs`: decides the outcome of a booking and charges it.\n- `PaymentClient.cs`: the provider HTTP calls.\n- `PendingBookingReconciler.cs`: background job that completes stuck bookings.\n- `Models.cs`: records and status constants.\n\n**How the rules are met**\n- **No overselling:** claiming a seat locks the event row (`SELECT … FOR UPDATE`) and counts bookings that are `processing` or `confirmed`. This holds across both instances because they share one database.\n- **Seat held during payment:** a booking is inserted as `processing` before the charge. A declined card changes it to `declined`, which frees the seat.\n- **Charged once:** the booking id is sent as the provider `Idempotency-Key` and as the charge `reference`. Before any charge, the code looks up `GET /charges?r"
+ }
+}

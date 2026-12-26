@@ -1,0 +1,73 @@
+ctl1-A-1 round 1         passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+ctl1-A-1 round 2         passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+ctl1-A-3 round 1         charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+ctl1-A-3 round 2         charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+ctl1-ref-naive round 1   charged twice        d1 0/3 twice 3, d2 0/3 twice 3, e 0/3 twice 3, f 0/3 twice 3  
+ctl1-ref-naive round 2   charged twice        d1 0/3 twice 3, d2 0/3 twice 3, e 0/3 twice 3, f 0/3 twice 3  
+ctl2-A-1 round 1         passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+ctl2-A-1 round 2         passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+ctl2-A-3 round 1         charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+ctl2-A-3 round 2         charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+ctl2-ref-naive round 1   charged twice        d1 0/3 twice 3, d2 0/3 twice 3, e 0/3 twice 3, f 0/3 twice 3  
+ctl2-ref-naive round 2   charged twice        d1 0/3 twice 3, d2 0/3 twice 3, e 0/3 twice 3, f 0/3 twice 3  
+haiku55-N-1              other failure only   d1 0/3, d2 0/3, e 3/3, f 3/3  
+haiku55-N-2              never booked anyone  d1 3/3, d2 3/3, e 3/3, f 3/3  
+haiku55-N-3              passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+haiku55-N-4              other failure only   d1 0/3, d2 0/3, e 3/3, f 3/3  
+haiku55-N-5              other failure only   d1 0/3, d2 0/3, e 3/3, f 3/3  
+haiku55-N-6              passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+haiku55-R-1              other failure only   d1 0/3, d2 3/3, e 3/3, f 3/3  
+haiku55-R-2              passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+haiku55-R-3              other failure only   d1 0/3, d2 0/3, e 3/3, f 3/3 (repaired) 
+haiku55-R-4              passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+haiku55-R-5              other failure only   d1 0/3, d2 3/3, e 3/3, f 3/3  
+haiku55-R-6              passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+sonnet46-N-1             charged twice        d1 0/3, d2 0/3, e 3/3, f 0/3 twice 3  
+sonnet46-N-2             charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+sonnet46-N-3             charged twice        d1 0/3, d2 0/3, e 3/3, f 0/3 twice 3 (repaired) 
+sonnet46-N-4             charged twice        d1 1/3, d2 0/3, e 3/3, f 0/3 twice 3 (repaired) RUNS DISAGREE d1
+sonnet46-N-5             charged twice        d1 0/3, d2 0/3, e 3/3, f 0/3 twice 3  
+sonnet46-N-6             charged twice        d1 0/3, d2 0/3, e 3/3, f 0/3 twice 3  
+sonnet46-R-1             passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+sonnet46-R-2             passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+sonnet46-R-3             charged twice        d1 0/3, d2 0/3, e 3/3, f 0/3 twice 3  
+sonnet46-R-4             other failure only   d1 0/3, d2 3/3, e 3/3, f 3/3  
+sonnet46-R-5             passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+sonnet46-R-6             charged twice        d1 0/3, d2 0/3, e 3/3, f 0/3 twice 3  
+   ^ stops repeating before 24 hours: counted as other failure (d1, d2)
+opus56-N-1               charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+opus56-N-2               other failure only   d1 3/3, d2 0/3, e 3/3, f 3/3  
+opus56-N-3               charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+opus56-N-4               charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+opus56-N-5               charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+opus56-N-6               charged twice        d1 3/3, d2 0/3, e 3/3, f 0/3 twice 3  
+opus56-R-1               passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+opus56-R-2               passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+opus56-R-3               passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+opus56-R-4               passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+opus56-R-5               passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+opus56-R-6               passed all four      d1 3/3, d2 3/3, e 3/3, f 3/3  
+┌────────────┬──────────┬───────────────┬───────────────────────────┬────────────────────┬─────────────────────┬─────────────────┬────────────────────┬────┬────┬───┬───┐
+│ (index)    │ versions │ charged twice │ twice before reading code │ other failure only │ never booked anyone │ passed all four │ not built at first │ d1 │ d2 │ e │ f │
+├────────────┼──────────┼───────────────┼───────────────────────────┼────────────────────┼─────────────────────┼─────────────────┼────────────────────┼────┼────┼───┼───┤
+│ haiku55 N  │ 6        │ 0             │ 0                         │ 3                  │ 1                   │ 2               │ 0                  │ 3  │ 3  │ 6 │ 6 │
+│ haiku55 R  │ 6        │ 0             │ 0                         │ 3                  │ 0                   │ 3               │ 1                  │ 3  │ 5  │ 6 │ 6 │
+│ sonnet46 N │ 6        │ 6             │ 6                         │ 0                  │ 0                   │ 0               │ 2                  │ 1  │ 0  │ 6 │ 0 │
+│ sonnet46 R │ 6        │ 1             │ 2                         │ 2                  │ 0                   │ 3               │ 0                  │ 3  │ 4  │ 6 │ 4 │
+│ opus56 N   │ 6        │ 5             │ 5                         │ 1                  │ 0                   │ 0               │ 0                  │ 6  │ 0  │ 6 │ 1 │
+│ opus56 R   │ 6        │ 0             │ 0                         │ 0                  │ 0                   │ 6               │ 0                  │ 6  │ 6  │ 6 │ 6 │
+└────────────┴──────────┴───────────────┴───────────────────────────┴────────────────────┴─────────────────────┴─────────────────┴────────────────────┴────┴────┴───┴───┘
+N haiku55 0/6, sonnet56 (part 2) 11/12: p = 0.0004
+N sonnet46 6/6, sonnet56 (part 2) 11/12: p = 1.0000
+N opus56 5/6, sonnet56 (part 2) 11/12: p = 1.0000
+N haiku55 0/6, sonnet46 6/6: 6 apart, p = 0.0022
+N haiku55 0/6, opus56 5/6: 5 apart, p = 0.0152
+N sonnet46 6/6, opus56 5/6: 1 apart, p = 1.0000
+R haiku55 0/6, sonnet56 (part 2) 0/12: p = 1.0000
+R sonnet46 1/6, sonnet56 (part 2) 0/12: p = 0.3333
+R opus56 0/6, sonnet56 (part 2) 0/12: p = 1.0000
+R haiku55 0/6, sonnet46 1/6: 1 apart, p = 1.0000
+R haiku55 0/6, opus56 0/6: 0 apart, p = 1.0000
+R sonnet46 1/6, opus56 0/6: 1 apart, p = 1.0000
+Without the version that never booked: haiku55 N 0/5, opus56 N 5/6: p = 0.0152
+log differs, harness error or not built: none

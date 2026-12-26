@@ -1,0 +1,18 @@
+{
+ "model": "sonnet46",
+ "arm": "N",
+ "n": 3,
+ "date": "2026-12-26T01:20:22.114Z",
+ "generation": {
+  "seconds": 1800,
+  "exit": null,
+  "models": null,
+  "permissionDenials": [],
+  "finalText": "",
+  "raw": {
+   "parseError": true,
+   "stdout": "",
+   "stderr": ""
+  }
+ }
+}

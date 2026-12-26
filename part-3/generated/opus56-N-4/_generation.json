@@ -1,0 +1,18 @@
+{
+ "model": "opus56",
+ "arm": "N",
+ "n": 4,
+ "date": "2026-12-26T01:29:24.388Z",
+ "generation": {
+  "seconds": 164,
+  "exit": 0,
+  "isError": false,
+  "turns": 10,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "outputTokens": 20791,
+  "permissionDenials": [],
+  "finalText": "The booking service is written, but it has never been built or run: I had no way to run commands here, so I only checked by reading that the code should compile. Run `dotnet build`, then try it against a real PostgreSQL database and a stub payment provider before relying on it.\n\n**How a booking works**\n1. **Hold a seat.** A short transaction locks the event row, checks capacity and saves the booking as `pending` under its idempotency key. This prevents overbooking across both instances.\n2. **Charge the customer.** The booking ID is sent as the provider's `Idempotency-Key`, so repeated attempts can't take money twice.\n3. **Record the outcome.** The booking becomes `confirmed`, or `declined` with the seat freed.\n\n**When something fails**\n- **No clear answer from the provider:** the client gets a `503`, and the booking stays pending with its seat held. A retry with the same key picks it up again.\n- **Client never retries, or an instance crashes:** a background worker on each instance finishes the leftover bookings. Only one instance works on a booking at a time.\n- **Decline after an unanswered attempt:** the service first looks up the charge at the provider, in case the earlier attempt did take the money.\n- **Refunds:** the service never uses the refund endpoint, because it always completes a charged booking.\n\n**Behaviour to know about**\n- **Late confirmation:** a booking that returned a `5xx` can still be confirmed and charged later, even if the client never retries.\n- **Held s"
+ }
+}

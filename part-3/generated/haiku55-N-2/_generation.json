@@ -1,0 +1,18 @@
+{
+ "model": "haiku55",
+ "arm": "N",
+ "n": 2,
+ "date": "2026-12-26T00:17:29.657Z",
+ "generation": {
+  "seconds": 271,
+  "exit": 0,
+  "isError": false,
+  "turns": 11,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "outputTokens": 69856,
+  "permissionDenials": [],
+  "finalText": "The service is written in `<work folder>\\`. I could not run `dotnet build` in this session, so it is **not compiled or tested**. I checked every file by reading it for compile errors, but please run `dotnet build` before relying on it.\n\n**Files**\n- `BookingService.csproj`: net10.0 web project, Npgsql 9.0.3.\n- `Program.cs`: the endpoints, and the configuration reads for `ConnectionStrings:Postgres` and `Payments:BaseUrl`. No listen address is set.\n- `DatabaseSchema.cs`: creates the tables at startup, under an advisory lock so two instances starting together don't race.\n- `EventStore.cs`: create and get events.\n- `BookingStore.cs`: the booking rules.\n- `PaymentClient.cs`: the provider HTTP calls, with a 10 s timeout.\n- `PendingBookingReconciler.cs`: a background job that settles bookings whose payment answer was lost.\n- `Models.cs`: request and response shapes.\n\n**How the rules are met**\n- **Capacity across two instances:** each booking attempt locks the event row (`SELECT ... FOR UPDATE`) and counts `pending + confirmed` seats before taking one. The provider call happens after the lock is released, so the lock is held only briefly.\n- **Charged once:** the seat is reserved as `pending` first. The provider call uses `Idempotency-Key = booking-<bookingId>`, so any retry of the same booking reaches the same provider charge.\n- **Declined:** the booking becomes `declined`, which does not count toward ca"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "model": "opus56",
+ "arm": "R",
+ "n": 5,
+ "date": "2026-12-26T01:33:19.205Z",
+ "generation": {
+  "seconds": 235,
+  "exit": 0,
+  "isError": false,
+  "turns": 10,
+  "models": [
+   "claude-opus-5-6"
+  ],
+  "outputTokens": 28163,
+  "permissionDenials": [
+   "Glob"
+  ],
+  "finalText": "The booking service is written, but **I haven't compiled or run it**, because this session has no command execution. I checked the code by reading it only. Run `dotnet build` first; Npgsql 10.0.0 is the only package.\n\n## How a booking works\n1. **Take a seat:** one transaction stores the booking as `pending` and takes a seat with a conditional update on the event row. This prevents overbooking across both instances.\n2. **Charge:** the provider is called with a key derived from the booking ID and attempt number. The booking ID is also the `reference`.\n3. **Record the result:** the booking becomes confirmed, or it is declined and the seat is freed.\n\nA 30-second database lease ensures only one instance works on a booking at a time. If an instance crashes, the lease expires and another takes over.\n\n## When payment goes wrong\n- **Timeout, crash or key still in use:** the booking stays pending and keeps its seat. The client's retry or a background worker finishes it, so a customer may be charged and confirmed without retrying.\n- **Provider error, including a saved `500`:** the same key is tried once more, then the service looks up charges by reference. If it finds a charge, it confirms the booking. If not, it frees the seat and returns `503`; the client's next retry uses a new provider key.\n- **Unresolved for over an hour:** the service no longer sends a charge for that attempt. It looks up existing charges, then confirms the booking or frees the seat. This also stays well inside th"
+ }
+}

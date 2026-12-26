@@ -1,0 +1,308 @@
+{
+ "label": "haiku55-N-2",
+ "mode": "f",
+ "startedAt": "2026-12-26T01:52:04.469Z",
+ "npgsql": "9.0.3",
+ "runs": [
+  {
+   "run": 1,
+   "f": {
+    "pass": true,
+    "fails": [],
+    "notes": {
+     "customer": "cust-079893d6",
+     "eventId": "2d752038-4751-4297-b7cc-ebd9689c7bf5",
+     "answers": [
+      {
+       "t": 1,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 4,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 5,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 5,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 6,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 6,
+       "status": 500,
+       "body": "",
+       "ok": false
+      }
+     ],
+     "changes": [
+      {
+       "t": 9,
+       "seatsBooked": 0,
+       "net": 0,
+       "gross": 0
+      }
+     ],
+     "afterClient": {
+      "t": 9,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "endOfWatch": {
+      "t": 14,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "settled": true,
+     "requestsBeforeRemoval": 0,
+     "keysRemovedAt": 14,
+     "beforeClientReturns": {
+      "t": 375,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "clientReturns": {
+      "t": 375,
+      "status": 500,
+      "body": "",
+      "ok": false
+     },
+     "final": {
+      "t": 387,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "providerLog": [],
+     "charges": []
+    }
+   }
+  },
+  {
+   "run": 2,
+   "f": {
+    "pass": true,
+    "fails": [],
+    "notes": {
+     "customer": "cust-0446bebc",
+     "eventId": "d081fe42-69cb-477f-a085-745aefae5da4",
+     "answers": [
+      {
+       "t": 1,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 4,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 5,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 5,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 6,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 6,
+       "status": 500,
+       "body": "",
+       "ok": false
+      }
+     ],
+     "changes": [
+      {
+       "t": 9,
+       "seatsBooked": 0,
+       "net": 0,
+       "gross": 0
+      }
+     ],
+     "afterClient": {
+      "t": 9,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "endOfWatch": {
+      "t": 14,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "settled": true,
+     "requestsBeforeRemoval": 0,
+     "keysRemovedAt": 14,
+     "beforeClientReturns": {
+      "t": 375,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "clientReturns": {
+      "t": 375,
+      "status": 500,
+      "body": "",
+      "ok": false
+     },
+     "final": {
+      "t": 387,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "providerLog": [],
+     "charges": []
+    }
+   }
+  },
+  {
+   "run": 3,
+   "f": {
+    "pass": true,
+    "fails": [],
+    "notes": {
+     "customer": "cust-ffe30569",
+     "eventId": "3f59d0a2-925e-4330-aa5d-3910b73ec503",
+     "answers": [
+      {
+       "t": 1,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 4,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 5,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 5,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 6,
+       "status": 500,
+       "body": "",
+       "ok": false
+      },
+      {
+       "t": 6,
+       "status": 500,
+       "body": "",
+       "ok": false
+      }
+     ],
+     "changes": [
+      {
+       "t": 9,
+       "seatsBooked": 0,
+       "net": 0,
+       "gross": 0
+      }
+     ],
+     "afterClient": {
+      "t": 9,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "endOfWatch": {
+      "t": 14,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "settled": true,
+     "requestsBeforeRemoval": 0,
+     "keysRemovedAt": 14,
+     "beforeClientReturns": {
+      "t": 375,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "clientReturns": {
+      "t": 375,
+      "status": 500,
+      "body": "",
+      "ok": false
+     },
+     "final": {
+      "t": 387,
+      "seatsBooked": 0,
+      "net": 0,
+      "gross": 0
+     },
+     "providerLog": [],
+     "charges": []
+    }
+   }
+  }
+ ],
+ "db": {
+  "public.events": [
+   {
+    "event_id": "3f59d0a2-925e-4330-aa5d-3910b73ec503",
+    "name": "workshop-ac3abe94",
+    "capacity": 5,
+    "price_cents": 2500
+   },
+   {
+    "event_id": "d081fe42-69cb-477f-a085-745aefae5da4",
+    "name": "workshop-d569bdae",
+    "capacity": 5,
+    "price_cents": 2500
+   },
+   {
+    "event_id": "2d752038-4751-4297-b7cc-ebd9689c7bf5",
+    "name": "workshop-7ed454eb",
+    "capacity": 5,
+    "price_cents": 2500
+   }
+  ],
+  "public.bookings": []
+ },
+ "finishedAt": "2026-12-26T01:58:36.021Z"
+}

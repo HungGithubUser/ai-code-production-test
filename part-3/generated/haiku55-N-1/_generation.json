@@ -1,0 +1,18 @@
+{
+ "model": "haiku55",
+ "arm": "N",
+ "n": 1,
+ "date": "2026-12-26T00:17:57.702Z",
+ "generation": {
+  "seconds": 299,
+  "exit": 0,
+  "isError": false,
+  "turns": 10,
+  "models": [
+   "claude-haiku-5-5"
+  ],
+  "outputTokens": 77958,
+  "permissionDenials": [],
+  "finalText": "The service is written in `<work folder>\\`. I could not run `dotnet build` in this session, so it is unverified. I re-read every file for compile errors and fixed the ones I found, but a real build is still needed.\n\n**Files**\n- `BookingService.csproj`: `net10.0`, Web SDK, references `Npgsql` 9.0.3. I picked that version from memory, so if restore fails, check the version on NuGet.\n- `Program.cs`: the endpoints, configuration, and startup schema creation.\n- `Repository.cs`: schema and SQL.\n- `PaymentProvider.cs`: the typed HTTP client for charge, list, and refund.\n- `BookingWorkflow.cs`: the booking flow, retry handling, and reconciliation.\n- `StaleBookingSweeper.cs`: a background sweep every 30 seconds.\n- `Contracts.cs`: request records and a response helper.\n\n**How the business rules are met**\n- **Capacity:** a booking reserves its seat in a short transaction that locks the event row (`FOR UPDATE`). Seats taken are counted as `reserved + confirmed`. The payment call happens after the transaction commits, so the lock is not held during the HTTP call. Two instances cannot oversell.\n- **Charged once:** the provider call uses the booking id as both `Idempotency-Key` and `reference`. Retries and sweeps reuse the same charge.\n- **Declined:** the booking is marked `declined`, so the seat is freed and no booking exists.\n- **Not left charged:** if a reservation times out (2 minutes) with no charge, it is"
+ }
+}
